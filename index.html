@@ -266,7 +266,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 </div></section>
 
 <section id="register" style="padding-top:10px"><div class="wrap">
-  <div class="sec-head reveal"><h2>ابدأ مع Luvoriq</h2><p>سجّل بيانات عيادتك وهنكلمك على واتساب نرتب العرض التجريبي والتفعيل. عندك ترخيص بالفعل؟ سجّل دخولك.</p></div>
+  <div class="sec-head reveal"><h2>ابدأ مع Luvoriq</h2><p>سجّل بيانات عيادتك وفعّل حسابك من رابط يوصلك على بريدك. عندك حساب؟ سجّل دخولك.</p></div>
   <div class="auth">
     <form class="card reveal" id="regForm">
       <h3>تسجيل عيادة جديدة</h3>
@@ -275,6 +275,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
       <label for="phone">رقم واتساب</label><input id="phone" required inputmode="tel" placeholder="01xxxxxxxxx">
       <label for="email">البريد الإلكتروني</label><input id="email" type="email" required placeholder="clinic@example.com">
       <label for="password">كلمة المرور</label><input id="password" type="password" required minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل">
+      <label for="password2">تأكيد كلمة المرور</label><input id="password2" type="password" required minlength="8" autocomplete="new-password" placeholder="اكتب كلمة المرور تاني">
       <label for="city">المحافظة</label><input id="city" placeholder="القاهرة">
       <label for="plan">مدة الاشتراك</label>
       <select id="plan" required>
@@ -287,7 +288,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
         <input id="months" type="number" min="6" max="120" step="1" value="6">
       </div>
       <button class="btn" type="submit">إنشاء حساب العيادة</button>
-      <p class="note" id="regMsg">حسابك بيتعمل فوراً وبيتفعل بعد مراجعة طلبك، وهنبعتلك عرض السعر حسب المدة اللي اخترتها. مفيش دفع أونلاين هنا.</p>
+      <p class="note" id="regMsg">حسابك بيتفعل برابط يوصلك على بريدك، وده مستقل تماماً عن الشراء والترخيص. هنبعتلك عرض السعر حسب مدتك، ومفيش دفع أونلاين هنا.</p>
     </form>
     <form class="card reveal" id="login">
       <h3>تسجيل الدخول</h3>
@@ -295,6 +296,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
       <label for="lpass">كلمة المرور</label><input id="lpass" type="password" required autocomplete="current-password">
       <button class="btn" type="submit">دخول لوحة العيادة</button>
       <p class="note" id="loginMsg">لوحتك بتعرض حالة الحساب والترخيص والمزامنة.</p>
+      <button class="btn" type="button" id="resendBtn" hidden>ابعت رابط التفعيل تاني</button>
       <div id="portal" hidden></div>
       <p class="note">نسيت كلمة المرور؟ <a href="https://wa.me/201210032386?text=%D9%86%D8%B3%D9%8A%D8%AA%20%D9%85%D9%81%D8%AA%D8%A7%D8%AD%20%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20Luvoriq" target="_blank" rel="noopener" style="color:var(--sky);font-weight:600">كلّمنا واتساب</a></p>
     </form>
@@ -378,15 +380,16 @@ async function post(path,body,token){const r=await fetch(API+path,{method:'POST'
 document.getElementById('regForm').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('regMsg');m.textContent='جاري إنشاء الحساب…';
  try{const plan=planSel.value;const months=plan==='semiannual'?6:plan==='annual'?12:parseInt(v('months'),10);
  if(plan==='custom'&&(!Number.isInteger(months)||months<6)){m.textContent='المدة المخصصة 6 شهور على الأقل.';return;}
- await post('/v1/register',{clinic_name:v('clinic'),contact_name:v('doctor'),phone:v('phone'),email:v('email'),password:document.getElementById('password').value,plan,months});
- m.textContent='تم إنشاء حسابك. هنفعّله بعد مراجعة الطلب ونبعتلك عرض السعر حسب مدتك، وسجل دخولك بنفس البريد وكلمة المرور.';}
- catch(err){m.textContent=err.message==='email_exists'?'البريد ده مسجل قبل كده، سجل دخولك.':err.message==='invalid_months'?'المدة المخصصة 6 شهور على الأقل.':'حصلت مشكلة، راجع البيانات أو كلمنا واتساب.';}});
+ if(document.getElementById('password').value!==document.getElementById('password2').value){m.textContent='كلمتين المرور مش زي بعض، راجعهم.';return;}
+ const d=await post('/v1/register',{clinic_name:v('clinic'),contact_name:v('doctor'),phone:v('phone'),email:v('email'),password:document.getElementById('password').value,password_confirm:document.getElementById('password2').value,plan,months});
+ m.textContent=d.email_sent?'تم إنشاء حسابك. بعتنا رابط التفعيل لبريدك، اضغطه وبعدين سجل دخولك. التفعيل مستقل عن الشراء.':'تم إنشاء حسابك، لكن إرسال بريد التفعيل لسه مش متفعل عندنا. كلمنا واتساب ونفعّلهولك.';}
+ catch(err){m.textContent=err.message==='email_exists'?'البريد ده مسجل قبل كده، سجل دخولك أو اطلب رابط تفعيل جديد.':err.message==='password_mismatch'?'كلمتين المرور مش زي بعض، راجعهم.':err.message==='invalid_months'?'المدة المخصصة 6 شهور على الأقل.':'حصلت مشكلة، راجع البيانات أو كلمنا واتساب.';}});
 async function showPortal(token){const r=await fetch(API+'/v1/me',{headers:{authorization:'Bearer '+token}});const d=await r.json();if(!r.ok)throw new Error(d.error);
  const p=document.getElementById('portal');p.hidden=false;p.replaceChildren();
  const line=(label,val,bold)=>{const div=document.createElement('div');if(label)div.append(label);const sp=document.createElement(bold?'b':'span');sp.textContent=val==null?'':String(val);div.append(sp);p.append(div);};
  p.append(document.createElement('hr'));
  line('',d.account.clinic_name,true);
- line('حالة الحساب: ',d.account.status);
+ line('حالة الحساب: ',d.account.status==='active'?'مفعل':'غير مفعل');
  line('المدة المطلوبة: ',d.account.plan==='semiannual'?'نصف سنوي (6 شهور)':d.account.plan==='annual'?'سنوي (12 شهر)':d.account.plan==='custom'?'مخصصة ('+d.account.months+' شهر)':'—');
  line('التراخيص:','');
  if(d.licenses&&d.licenses.length)d.licenses.forEach(l=>line('',l.product_code+': '+l.status+(l.expires_at?' — لحد '+String(l.expires_at).slice(0,10):'')));
@@ -397,7 +400,8 @@ async function showPortal(token){const r=await fetch(API+'/v1/me',{headers:{auth
 document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('loginMsg');m.textContent='جاري الدخول…';
  try{const d=await post('/v1/login',{email:v('lemail'),password:document.getElementById('lpass').value});
  localStorage.setItem('luvoriq_token',d.token);m.textContent='أهلاً بيك.';await showPortal(d.token);}
- catch(err){m.textContent='البريد أو كلمة المرور غلط.';}});
+ catch(err){if(err.message==='email_not_verified'){m.textContent='حسابك لسه ما اتفعلش. اضغط رابط التفعيل اللي وصلك على بريدك، أو اطلب رابط جديد.';document.getElementById('resendBtn').hidden=false;}else m.textContent='البريد أو كلمة المرور غلط.';}});
+document.getElementById('resendBtn').addEventListener('click',async()=>{const m=document.getElementById('loginMsg');try{const d=await post('/v1/resend-verification',{email:v('lemail')});m.textContent=d.email_sent?'بعتنا رابط تفعيل جديد لبريدك.':'إرسال بريد التفعيل لسه مش متفعل عندنا، كلمنا واتساب.';}catch(e){m.textContent='حصلت مشكلة، حاول تاني.';}});
 const saved=localStorage.getItem('luvoriq_token');if(saved)showPortal(saved).catch(()=>localStorage.removeItem('luvoriq_token'));
 </script>
 </body>

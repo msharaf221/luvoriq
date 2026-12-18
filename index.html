@@ -198,9 +198,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
     <div class="nav-links">
       <a href="#screens">الشاشات</a><a href="#features">المميزات</a><a href="#sync">المزامنة</a><a href="#faq">الأسئلة</a>
     </div>
-    <a class="btn ghost" href="#login">تسجيل الدخول</a>
+    <a class="btn ghost" id="navLogin" href="#account">تسجيل الدخول</a>
   </div>
-  <a class="btn" href="#register">ابدأ الآن</a>
+  <a class="btn" id="navStart" href="#register">ابدأ الآن</a>
   <button class="nav-toggle" type="button" aria-label="القائمة" aria-controls="nav-panel" aria-expanded="false">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
   </button>
@@ -265,6 +265,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
   </div>
 </div></section>
 
+<section id="account" hidden style="padding-top:10px"><div class="wrap"><div class="sec-head"><h2>حسابي</h2><p id="accountMsg">بيانات عيادتك وحالة حسابك.</p></div><div class="card" id="portal"></div></div></section>
 <section id="register" style="padding-top:10px"><div class="wrap">
   <div class="sec-head reveal"><h2>ابدأ مع Luvoriq</h2><p>سجّل بيانات عيادتك وفعّل حسابك من رابط يوصلك على بريدك. عندك حساب؟ سجّل دخولك.</p></div>
   <div class="auth">
@@ -297,8 +298,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
       <button class="btn" type="submit">دخول لوحة العيادة</button>
       <p class="note" id="loginMsg">لوحتك بتعرض حالة الحساب والترخيص والمزامنة.</p>
       <button class="btn" type="button" id="resendBtn" hidden>ابعت رابط التفعيل تاني</button>
-      <div id="portal" hidden></div>
-      <p class="note">نسيت كلمة المرور؟ <a href="https://wa.me/201210032386?text=%D9%86%D8%B3%D9%8A%D8%AA%20%D9%85%D9%81%D8%AA%D8%A7%D8%AD%20%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20Luvoriq" target="_blank" rel="noopener" style="color:var(--sky);font-weight:600">كلّمنا واتساب</a></p>
+      <p class="note"><a href="#" id="forgotLink" style="color:var(--sky);font-weight:600">نسيت كلمة المرور؟</a></p>
+      <div id="forgotBox" hidden><label for="femail">بريد الحساب</label><input id="femail" type="email" autocomplete="email"><button class="btn" type="button" id="forgotBtn">ابعت رابط إعادة التعيين</button><p class="note" id="forgotMsg"></p></div>
+      <div id="resetBox" hidden><h3>كلمة مرور جديدة</h3><label for="rpass">كلمة المرور الجديدة</label><input id="rpass" type="password" minlength="8" autocomplete="new-password"><label for="rpass2">تأكيد كلمة المرور</label><input id="rpass2" type="password" minlength="8" autocomplete="new-password"><button class="btn" type="button" id="resetBtn">حفظ كلمة المرور والدخول</button><p class="note" id="resetMsg"></p></div>
     </form>
   </div>
 </div></section>
@@ -385,10 +387,10 @@ document.getElementById('regForm').addEventListener('submit',async e=>{e.prevent
  m.textContent=d.email_sent?'تم إنشاء حسابك. بعتنا رابط التفعيل لبريدك، اضغطه وبعدين سجل دخولك. التفعيل مستقل عن الشراء.':'تم إنشاء حسابك، لكن إرسال بريد التفعيل لسه مش متفعل عندنا. كلمنا واتساب ونفعّلهولك.';}
  catch(err){m.textContent=err.message==='email_exists'?'البريد ده مسجل قبل كده، سجل دخولك أو اطلب رابط تفعيل جديد.':err.message==='password_mismatch'?'كلمتين المرور مش زي بعض، راجعهم.':err.message==='invalid_months'?'المدة المخصصة 6 شهور على الأقل.':'حصلت مشكلة، راجع البيانات أو كلمنا واتساب.';}});
 async function showPortal(token){const r=await fetch(API+'/v1/me',{headers:{authorization:'Bearer '+token}});const d=await r.json();if(!r.ok)throw new Error(d.error);
- const p=document.getElementById('portal');p.hidden=false;p.replaceChildren();
+ const p=document.getElementById('portal');document.getElementById('account').hidden=false;document.getElementById('register').hidden=true;const nl=document.getElementById('navLogin');nl.textContent='حسابي';nl.href='#account';document.getElementById('navStart').hidden=true;p.replaceChildren();
  const line=(label,val,bold)=>{const div=document.createElement('div');if(label)div.append(label);const sp=document.createElement(bold?'b':'span');sp.textContent=val==null?'':String(val);div.append(sp);p.append(div);};
  p.append(document.createElement('hr'));
- line('',d.account.clinic_name,true);
+ line('',d.account.clinic_name,true);line('البريد: ',d.account.email);line('المسؤول: ',d.account.contact_name||'—');line('واتساب: ',d.account.phone);
  line('حالة الحساب: ',d.account.status==='active'?'مفعل':'غير مفعل');
  line('المدة المطلوبة: ',d.account.plan==='semiannual'?'نصف سنوي (6 شهور)':d.account.plan==='annual'?'سنوي (12 شهر)':d.account.plan==='custom'?'مخصصة ('+d.account.months+' شهر)':'—');
  line('التراخيص:','');
@@ -396,12 +398,18 @@ async function showPortal(token){const r=await fetch(API+'/v1/me',{headers:{auth
  else line('','لسه مفيش ترخيص مربوط بالحساب.');
  line('المزامنة: ',d.sync.status);
  const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.id='logoutBtn';btn.textContent='تسجيل خروج';p.append(btn);
- btn.onclick=async()=>{await post('/v1/logout',{},token).catch(()=>{});localStorage.removeItem('luvoriq_token');p.hidden=true;};}
+ btn.onclick=async()=>{await post('/v1/logout',{},token).catch(()=>{});localStorage.removeItem('luvoriq_token');location.hash='#register';location.reload();};}
 document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('loginMsg');m.textContent='جاري الدخول…';
  try{const d=await post('/v1/login',{email:v('lemail'),password:document.getElementById('lpass').value});
- localStorage.setItem('luvoriq_token',d.token);m.textContent='أهلاً بيك.';await showPortal(d.token);}
+ localStorage.setItem('luvoriq_token',d.token);await showPortal(d.token);location.hash='#account';}
  catch(err){if(err.message==='email_not_verified'){m.textContent='حسابك لسه ما اتفعلش. اضغط رابط التفعيل اللي وصلك على بريدك، أو اطلب رابط جديد.';document.getElementById('resendBtn').hidden=false;}else m.textContent='البريد أو كلمة المرور غلط.';}});
 document.getElementById('resendBtn').addEventListener('click',async()=>{const m=document.getElementById('loginMsg');try{const d=await post('/v1/resend-verification',{email:v('lemail')});m.textContent=d.email_sent?'بعتنا رابط تفعيل جديد لبريدك.':'إرسال بريد التفعيل لسه مش متفعل عندنا، كلمنا واتساب.';}catch(e){m.textContent='حصلت مشكلة، حاول تاني.';}});
+document.getElementById('forgotLink').addEventListener('click',e=>{e.preventDefault();document.getElementById('femail').value=v('lemail');document.getElementById('forgotBox').hidden=false;});
+document.getElementById('forgotBtn').addEventListener('click',async()=>{const m=document.getElementById('forgotMsg');m.textContent='جاري الإرسال…';try{const d=await post('/v1/forgot-password',{email:v('femail')});m.textContent=d.message;}catch(e){m.textContent='حصلت مشكلة، حاول تاني.';}});
+const qs=new URLSearchParams(location.search);
+if(qs.get('reset')){document.getElementById('resetBox').hidden=false;location.hash='#register';}
+if(qs.get('verify')){(async()=>{try{await post('/v1/verify-email',{token:qs.get('verify')});history.replaceState({},'',location.pathname+'#register');document.getElementById('loginMsg').textContent='تم تفعيل حسابك. سجل دخولك دلوقتي.';}catch(e){document.getElementById('loginMsg').textContent='رابط التفعيل غير صالح أو منتهي، اطلب رابط جديد.';document.getElementById('resendBtn').hidden=false;}})();}
+document.getElementById('resetBtn').addEventListener('click',async()=>{const m=document.getElementById('resetMsg');if(document.getElementById('rpass').value!==document.getElementById('rpass2').value){m.textContent='كلمتين المرور مش زي بعض.';return;}try{const d=await post('/v1/reset-password',{token:qs.get('reset'),password:document.getElementById('rpass').value,password_confirm:document.getElementById('rpass2').value});localStorage.setItem('luvoriq_token',d.token);history.replaceState({},'',location.pathname+'#account');await showPortal(d.token);}catch(e){m.textContent=e.message==='invalid_or_expired_token'?'الرابط منتهي، اطلب رابط جديد.':'حصلت مشكلة، راجع كلمة المرور.';}});
 const saved=localStorage.getItem('luvoriq_token');if(saved)showPortal(saved).catch(()=>localStorage.removeItem('luvoriq_token'));
 </script>
 </body>

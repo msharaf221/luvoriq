@@ -352,10 +352,18 @@ document.getElementById('regForm').addEventListener('submit',async e=>{e.prevent
  m.textContent='تم إنشاء حسابك. هنفعّله بعد مراجعة الطلب ونبعتلك عرض السعر حسب مدتك، وسجل دخولك بنفس البريد وكلمة المرور.';}
  catch(err){m.textContent=err.message==='email_exists'?'البريد ده مسجل قبل كده، سجل دخولك.':err.message==='invalid_months'?'المدة المخصصة 6 شهور على الأقل.':'حصلت مشكلة، راجع البيانات أو كلمنا واتساب.';}});
 async function showPortal(token){const r=await fetch(API+'/v1/me',{headers:{authorization:'Bearer '+token}});const d=await r.json();if(!r.ok)throw new Error(d.error);
- const p=document.getElementById('portal');p.hidden=false;
- const lic=d.licenses&&d.licenses.length?d.licenses.map(l=>l.product_code+': '+l.status+(l.expires_at?' — لحد '+l.expires_at.slice(0,10):'')).join('<br>'):'لسه مفيش ترخيص مربوط بالحساب.';
- p.innerHTML='<hr><b>'+d.account.clinic_name+'</b><br>حالة الحساب: '+d.account.status+'<br>المدة المطلوبة: '+(d.account.plan==='semiannual'?'نصف سنوي (6 شهور)':d.account.plan==='annual'?'سنوي (12 شهر)':d.account.plan==='custom'?'مخصصة ('+d.account.months+' شهر)':'—')+'<br>التراخيص:<br>'+lic+'<br>المزامنة: '+d.sync.status+'<br><button class="btn" type="button" id="logoutBtn">تسجيل خروج</button>';
- document.getElementById('logoutBtn').onclick=async()=>{await post('/v1/logout',{},token).catch(()=>{});localStorage.removeItem('luvoriq_token');p.hidden=true;};}
+ const p=document.getElementById('portal');p.hidden=false;p.replaceChildren();
+ const line=(label,val,bold)=>{const div=document.createElement('div');if(label)div.append(label);const sp=document.createElement(bold?'b':'span');sp.textContent=val==null?'':String(val);div.append(sp);p.append(div);};
+ p.append(document.createElement('hr'));
+ line('',d.account.clinic_name,true);
+ line('حالة الحساب: ',d.account.status);
+ line('المدة المطلوبة: ',d.account.plan==='semiannual'?'نصف سنوي (6 شهور)':d.account.plan==='annual'?'سنوي (12 شهر)':d.account.plan==='custom'?'مخصصة ('+d.account.months+' شهر)':'—');
+ line('التراخيص:','');
+ if(d.licenses&&d.licenses.length)d.licenses.forEach(l=>line('',l.product_code+': '+l.status+(l.expires_at?' — لحد '+String(l.expires_at).slice(0,10):'')));
+ else line('','لسه مفيش ترخيص مربوط بالحساب.');
+ line('المزامنة: ',d.sync.status);
+ const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.id='logoutBtn';btn.textContent='تسجيل خروج';p.append(btn);
+ btn.onclick=async()=>{await post('/v1/logout',{},token).catch(()=>{});localStorage.removeItem('luvoriq_token');p.hidden=true;};}
 document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('loginMsg');m.textContent='جاري الدخول…';
  try{const d=await post('/v1/login',{email:v('lemail'),password:document.getElementById('lpass').value});
  localStorage.setItem('luvoriq_token',d.token);m.textContent='أهلاً بيك.';await showPortal(d.token);}

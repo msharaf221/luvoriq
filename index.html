@@ -472,15 +472,15 @@ function accPlan(account){
  if(account.plan==='custom')return 'مخصصة ('+account.months+' شهر)';
  return '—';
 }
-function accWaLink(account,state,hasLic){
+function accWaLink(account,state,lic){
  const clinic=(account&&account.clinic_name)||'عيادة';
  const contact=(account&&account.contact_name)||'';
  const email=(account&&account.email)||'';
- const purpose=state==='pending'?'حسابي لسه قيد التفعيل وعايز أفعّله.':hasLic?'عندي سؤال عن الترخيص والتفعيل.':'عايز أفعّل ترخيص البرنامج.';
+ const purpose=state==='pending'?'حسابي لسه قيد التفعيل وعايز أفعّله.':lic==='active'?'عندي سؤال عن الترخيص والتفعيل.':lic==='inactive'?'عايز أجدّد الترخيص.':'عايز أفعّل ترخيص البرنامج.';
  const lines=['أهلاً، أنا '+(contact?contact+' من ':'')+clinic+'.','حساب العيادة على luvoriq-dental.tech بالبريد '+email+'.',purpose];
  return 'https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent(lines.join('\n'));
 }
-function accSteps(state,hasLic){
+function accSteps(state,lic){
  const steps=[];
  if(state==='pending'){
   steps.push({t:'تأكد من بريدك',d:'اضغط رابط التفعيل اللي وصلك على بريدك. مش لاقيه؟ ابعت واحد جديد من تحت.',s:'now'});
@@ -492,9 +492,12 @@ function accSteps(state,hasLic){
   return steps;
  }
  steps.push({t:'الحساب اتفعل',d:'بريدك اتأكد وحساب العيادة مفتوح.',s:'done'});
- if(hasLic){
+ if(lic==='active'){
   steps.push({t:'الترخيص مربوط بالحساب',d:'الترخيص ظاهر تحت في قسم الترخيص.',s:'done'});
   steps.push({t:'نزّل البرنامج وثبته',d:'نزّل آخر إصدار على جهاز العيادة وشغّل ملف التثبيت، وبعد كده التحديثات بتوصل لوحدها.',s:'now'});
+ }else if(lic==='inactive'){
+  steps.push({t:'الترخيص مربوط بالحساب',d:'الترخيص ظاهر تحت في قسم الترخيص، بس مش ساري دلوقتي.',s:'done'});
+  steps.push({t:'جدّد الترخيص على واتساب',d:'ابعتلنا اسم العيادة على واتساب وهنجدد الترخيص، والبرنامج هيرجع يشتغل على النسخة اللي عندك.',s:'now'});
  }else{
   steps.push({t:'فعّل الترخيص على واتساب',d:'ابعتلنا اسم العيادة على واتساب، وهنبعتلك مفتاح الترخيص وطريقة تفعيله.',s:'now'});
  }
@@ -532,6 +535,7 @@ function accRenderAccount(p,d,token){
  if(!account){accRenderLoadError(p,token);return;}
  const licenses=Array.isArray(d.licenses)?d.licenses:[];
  const hasLic=licenses.length>0;
+ const licState=!hasLic?'none':(licenses.some(l=>['active','valid'].includes(String(l.status||'').toLowerCase()))?'active':'inactive');
  const st=accStatus(account.status);
  p.replaceChildren();
  const wrap=accNode('div','acc');
@@ -555,7 +559,7 @@ function accRenderAccount(p,d,token){
  const nextBox=accNode('section','acc-next');
  nextBox.append(accNode('h4',null,'الخطوة اللي بعدها'));
  const ol=accNode('ol','acc-steps');
- accSteps(st.key,hasLic).forEach(s=>{
+ accSteps(st.key,licState).forEach(s=>{
   const li=accNode('li',s.s==='now'?'is-now':s.s==='done'?'is-done':'');
   const body=accNode('div');
   body.append(accNode('b',null,s.t));
@@ -570,7 +574,7 @@ function accRenderAccount(p,d,token){
  const dl=accNode('a','btn acc-wide','نزّل آخر إصدار');
  dl.href=DOWNLOAD_URL;dl.target='_blank';dl.rel='noopener';
  const wa=accNode('a','btn wa acc-wide','كلّمنا على واتساب');
- wa.href=accWaLink(account,st.key,hasLic);wa.target='_blank';wa.rel='noopener';
+ wa.href=accWaLink(account,st.key,licState);wa.target='_blank';wa.rel='noopener';
  const refresh=accBtn('تحديث الحالة','ghost');
  refresh.onclick=()=>showPortal(token);
  const out=accBtn('تسجيل خروج','ghost');

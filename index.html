@@ -189,6 +189,62 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:#fff}
 @keyframes intro-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 @media(prefers-reduced-motion:reduce){.intro{display:none}}
+/* Account dashboard */
+#portal{padding:clamp(18px,5vw,28px)}
+#portal:hover{transform:none;box-shadow:none}
+.acc{display:grid;gap:16px}
+.acc-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between}
+.acc-eyebrow{font-size:13px;font-weight:600;color:var(--muted)}
+.acc-title{font-size:clamp(22px,4.8vw,28px);line-height:1.35;margin:2px 0 4px;font-weight:700}
+.acc-sub{color:var(--muted);font-size:15px;overflow-wrap:anywhere;line-height:1.7}
+.acc-pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;border:1px solid var(--line);background:#f2faff;color:var(--sky);white-space:nowrap}
+.acc-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.acc-pill.is-active{background:#ecfaf2;border-color:#c8efdb;color:#0f7f57}
+.acc-pill.is-pending{background:#fff8e9;border-color:#f2e2bf;color:#8f6413}
+.acc-pill.is-suspended{background:#fdf1f1;border-color:#f2d5d5;color:#a03535}
+.acc-meaning{color:var(--muted);font-size:15px;line-height:1.85;margin:0}
+.acc-cols{display:grid;gap:16px}
+.acc-main,.acc-side{display:grid;gap:16px;align-content:start}
+@media(min-width:820px){.acc-cols{grid-template-columns:1.1fr .9fr;align-items:start}}
+.acc-next{border:1px solid var(--line);background:#f7fcff;border-radius:16px;padding:16px 16px 14px}
+.acc-next h4,.acc-block h4{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 12px}
+.acc-steps{list-style:none;display:grid;gap:12px;counter-reset:accstep}
+.acc-steps li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:15px;line-height:1.7}
+.acc-steps li::before{counter-increment:accstep;content:counter(accstep);flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #d8ebf6;background:#fff;color:var(--muted);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.acc-steps b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.acc-steps li.is-done::before{background:#eaf6fd;border-color:#cfe9f7;color:var(--sky)}
+.acc-steps li.is-now{color:var(--ink)}
+.acc-steps li.is-now::before{background:var(--sky);border-color:var(--sky);color:#fff}
+.acc-block{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.acc-rows{display:grid;gap:9px}
+.acc-row{display:flex;gap:4px 14px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;font-size:15px;line-height:1.7}
+.acc-row span{color:var(--muted);flex:none}
+.acc-row b{font-weight:600;text-align:end;overflow-wrap:anywhere}
+.acc-row-inline{justify-content:flex-start;gap:10px}
+.acc-row-inline b{text-align:start}
+.acc-lic+.acc-lic{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.acc-line{color:var(--muted);font-size:14px;line-height:1.85;margin:12px 0 0}
+.acc-empty{border:1px dashed #d9edf8;background:#fbfdff;border-radius:14px;padding:14px 16px;color:var(--muted);font-size:15px;line-height:1.75}
+.acc-empty .btn{margin-top:12px}
+.acc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acc-actions .btn{min-height:46px;font-size:15px;justify-content:center}
+.acc-actions .acc-wide{grid-column:1/-1}
+@media(min-width:541px){.acc-actions{display:flex;flex-wrap:wrap}}
+.acc-links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;line-height:1.9}
+.acc-link{background:none;border:0;padding:0;font:inherit;color:var(--sky);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex:none}
+.acc-note{font-size:14px;color:var(--muted);margin:0;line-height:1.7}
+.acc-note.is-error{color:#a03535}
+.acc-error{border:1px solid #f2d5d5;background:#fdf7f7;border-radius:14px;padding:16px;display:grid;gap:10px}
+.acc-error h4{font-size:16px;font-weight:700;margin:0;color:var(--ink)}
+.acc-error p{color:var(--muted);font-size:15px;line-height:1.75;margin:0}
+.acc-error .acc-actions{display:flex;flex-wrap:wrap}
+.acc-error .btn{min-height:44px;padding-inline:20px}
+@media(max-width:540px){
+  .acc-actions .btn{width:100%}
+  .acc-row b{max-width:100%}
+  .acc-links{flex-direction:column;align-items:flex-start;gap:6px}
+}
+
 </style>
 </head>
 <body><div class="intro" id="intro" aria-hidden="true"><div class="intro-in"><img src="data:image/png;base64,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" alt=""><div class="intro-name">Luvoriq</div><div class="intro-sub">إدارة عيادات الأسنان</div></div></div><script>setTimeout(function(){var i=document.getElementById("intro");if(i)i.remove()},2100)</script>
@@ -386,19 +442,223 @@ document.getElementById('regForm').addEventListener('submit',async e=>{e.prevent
  const d=await post('/v1/register',{clinic_name:v('clinic'),contact_name:v('doctor'),phone:v('phone'),email:v('email'),password:document.getElementById('password').value,password_confirm:document.getElementById('password2').value,plan,months});
  m.textContent=d.email_sent?'تم إنشاء حسابك. بعتنا رابط التفعيل لبريدك، اضغطه وبعدين سجل دخولك. التفعيل مستقل عن الشراء.':'تم إنشاء حسابك، لكن إرسال بريد التفعيل لسه مش متفعل عندنا. كلمنا واتساب ونفعّلهولك.';}
  catch(err){m.textContent=err.message==='email_exists'?'البريد ده مسجل قبل كده، سجل دخولك أو اطلب رابط تفعيل جديد.':err.message==='password_mismatch'?'كلمتين المرور مش زي بعض، راجعهم.':err.message==='invalid_months'?'المدة المخصصة 6 شهور على الأقل.':'حصلت مشكلة، راجع البيانات أو كلمنا واتساب.';}});
-async function showPortal(token){const r=await fetch(API+'/v1/me',{headers:{authorization:'Bearer '+token}});const d=await r.json();if(!r.ok)throw new Error(d.error);
- const p=document.getElementById('portal');document.getElementById('account').hidden=false;document.getElementById('register').hidden=true;const nl=document.getElementById('navLogin');nl.textContent='حسابي';nl.href='#account';document.getElementById('navStart').hidden=true;p.replaceChildren();
- const line=(label,val,bold)=>{const div=document.createElement('div');if(label)div.append(label);const sp=document.createElement(bold?'b':'span');sp.textContent=val==null?'':String(val);div.append(sp);p.append(div);};
- p.append(document.createElement('hr'));
- line('',d.account.clinic_name,true);line('البريد: ',d.account.email);line('المسؤول: ',d.account.contact_name||'—');line('واتساب: ',d.account.phone);
- line('حالة الحساب: ',d.account.status==='active'?'مفعل':'غير مفعل');
- line('المدة المطلوبة: ',d.account.plan==='semiannual'?'نصف سنوي (6 شهور)':d.account.plan==='annual'?'سنوي (12 شهر)':d.account.plan==='custom'?'مخصصة ('+d.account.months+' شهر)':'—');
- line('التراخيص:','');
- if(d.licenses&&d.licenses.length)d.licenses.forEach(l=>line('',l.product_code+': '+l.status+(l.expires_at?' — لحد '+String(l.expires_at).slice(0,10):'')));
- else line('','لسه مفيش ترخيص مربوط بالحساب.');
- line('المزامنة: ',d.sync.status);
- const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.id='logoutBtn';btn.textContent='تسجيل خروج';p.append(btn);
- btn.onclick=async()=>{await post('/v1/logout',{},token).catch(()=>{});localStorage.removeItem('luvoriq_token');location.hash='#register';location.reload();};}
+const DOWNLOAD_URL='https://github.com/msharaf221/clinic-desktop-releases/releases/latest';
+const SUPPORT_WA='201210032386';
+const accNode=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+const accBtn=(text,cls)=>{const b=accNode('button','btn '+(cls||''),text);b.type='button';return b;};
+const accDay=val=>{const s=String(val==null?'':val).slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:String(val||'');};
+function accStatus(status){
+ const s=String(status||'').toLowerCase();
+ if(s==='active')return{key:'active',label:'مفعل',cls:'is-active',line:'حساب العيادة مفعل وشغال، وتقدر تكمل على الترخيص وتنزيل البرنامج.'};
+ if(['suspended','blocked','disabled','stopped','paused'].includes(s))return{key:'suspended',label:'موقوف',cls:'is-suspended',line:'الحساب موقوف دلوقتي، فمش هتقدر تفعّل أو تجدد لحد ما نرجّعه. كلّمنا على واتساب ونشوف السبب.'};
+ return{key:'pending',label:'قيد التفعيل',cls:'is-pending',line:'الحساب اتسجل بس لسه محتاج تفعيل مننا قبل ما تقدر تستخدم الترخيص.'};
+}
+function accLicStatus(status){
+ const s=String(status||'').toLowerCase();
+ const map={active:'ساري',valid:'ساري',expired:'منتهي',revoked:'ملغي',canceled:'ملغي',suspended:'موقوف',pending:'قيد التفعيل'};
+ return map[s]||String(status||'');
+}
+function accSync(status){
+ const s=String(status||'').toLowerCase();
+ if(['on','enabled','active','connected','ok','configured','synced','running'].includes(s))return{label:'مفعلة',line:'بيانات العيادة بتتزامن مع السحابة لما النت يبقى متاح، والنسخة المحلية على الجهاز شغالة في كل الأحوال.'};
+ if(['off','disabled','none','not_configured','unconfigured','inactive','stopped'].includes(s))return{label:'مقفولة',line:'المزامنة مقفولة، والبرنامج شغال على جهاز العيادة بس. تفتحها من إعدادات البرنامج وقت ما تحتاج.'};
+ if(!s)return{label:'مش ظاهرة',line:'السيرفر مرجّعش حالة المزامنة للحساب ده، جرّب تحديث الحالة أو كلّمنا على واتساب.'};
+ return{label:String(status),line:'دي الحالة اللي السيرفر بيرجعها للحساب، ولو محتاج توضيح كلّمنا على واتساب.'};
+}
+function accPlan(account){
+ if(account.plan==='semiannual')return 'نصف سنوي (6 شهور)';
+ if(account.plan==='annual')return 'سنوي (12 شهر)';
+ if(account.plan==='custom')return 'مخصصة ('+account.months+' شهر)';
+ return '—';
+}
+function accWaLink(account,state,hasLic){
+ const clinic=(account&&account.clinic_name)||'عيادة';
+ const contact=(account&&account.contact_name)||'';
+ const email=(account&&account.email)||'';
+ const purpose=state==='pending'?'حسابي لسه قيد التفعيل وعايز أفعّله.':hasLic?'عندي سؤال عن الترخيص والتفعيل.':'عايز أفعّل ترخيص البرنامج.';
+ const lines=['أهلاً، أنا '+(contact?contact+' من ':'')+clinic+'.','حساب العيادة على luvoriq-dental.tech بالبريد '+email+'.',purpose];
+ return 'https://wa.me/'+SUPPORT_WA+'?text='+encodeURIComponent(lines.join('\n'));
+}
+function accSteps(state,hasLic){
+ const steps=[];
+ if(state==='pending'){
+  steps.push({t:'تأكد من بريدك',d:'اضغط رابط التفعيل اللي وصلك على بريدك. مش لاقيه؟ ابعت واحد جديد من تحت.',s:'now'});
+  steps.push({t:'كلّمنا على واتساب',d:'بعد ما تتأكد من البريد، ابعتلنا وهنفعّل حساب العيادة ونكمّل الترخيص.',s:'next'});
+  return steps;
+ }
+ if(state==='suspended'){
+  steps.push({t:'كلّمنا على واتساب',d:'ابعتلنا وهنشوف سبب الإيقاف ونرجّع الحساب، وبعدها الترخيص يرجع زي ما كان.',s:'now'});
+  return steps;
+ }
+ steps.push({t:'الحساب اتفعل',d:'بريدك اتأكد وحساب العيادة مفتوح.',s:'done'});
+ if(hasLic){
+  steps.push({t:'الترخيص مربوط بالحساب',d:'الترخيص ظاهر تحت في قسم الترخيص.',s:'done'});
+  steps.push({t:'نزّل البرنامج وثبته',d:'نزّل آخر إصدار على جهاز العيادة وشغّل ملف التثبيت، وبعد كده التحديثات بتوصل لوحدها.',s:'now'});
+ }else{
+  steps.push({t:'فعّل الترخيص على واتساب',d:'ابعتلنا اسم العيادة على واتساب، وهنبعتلك مفتاح الترخيص وطريقة تفعيله.',s:'now'});
+ }
+ return steps;
+}
+function accBackToAuth(openForgot){
+ document.getElementById('account').hidden=true;
+ document.getElementById('register').hidden=false;
+ location.hash='#register';
+ if(openForgot)document.getElementById('forgotLink').click();
+}
+function accRenderExpired(p){
+ p.replaceChildren();
+ const box=accNode('div','acc-error');
+ box.append(accNode('h4',null,'انتهت صلاحية الدخول'));
+ box.append(accNode('p',null,'الجلسة انتهت، سجّل دخولك تاني عشان تشوف حالة الحساب.'));
+ const row=accNode('div','acc-actions');
+ const login=accBtn('تسجيل الدخول');login.onclick=()=>accBackToAuth(false);
+ row.append(login);box.append(row);
+ p.append(box);
+}
+function accRenderLoadError(p,token){
+ p.replaceChildren();
+ const box=accNode('div','acc-error');
+ box.append(accNode('h4',null,'مش قادرين نجيب حالة الحساب'));
+ box.append(accNode('p',null,'يمكن النت قطع أو السيرفر مش متاح، جرّب تحديث الحالة بعد شوية.'));
+ const row=accNode('div','acc-actions');
+ const retry=accBtn('تحديث الحالة');retry.onclick=()=>showPortal(token);
+ const out=accBtn('تسجيل خروج','ghost');out.onclick=()=>{localStorage.removeItem('luvoriq_token');location.reload();};
+ row.append(retry,out);box.append(row);
+ p.append(box);
+}
+function accRenderAccount(p,d,token){
+ const account=d&&d.account;
+ if(!account){accRenderLoadError(p,token);return;}
+ const licenses=Array.isArray(d.licenses)?d.licenses:[];
+ const hasLic=licenses.length>0;
+ const st=accStatus(account.status);
+ p.replaceChildren();
+ const wrap=accNode('div','acc');
+ // header
+ const head=accNode('div','acc-head');
+ const left=accNode('div');
+ left.append(accNode('p','acc-eyebrow','حساب العيادة'));
+ left.append(accNode('h3','acc-title',account.clinic_name||'عيادة'));
+ const sub=[account.contact_name,account.email].filter(Boolean).join(' · ');
+ if(sub)left.append(accNode('p','acc-sub',sub));
+ head.append(left);
+ head.append(accNode('span','acc-pill '+st.cls,st.label));
+ wrap.append(head);
+ wrap.append(accNode('p','acc-meaning',st.line));
+ const cols=accNode('div','acc-cols');
+ const main=accNode('div','acc-main');
+ const side=accNode('div','acc-side');
+ cols.append(main,side);
+ wrap.append(cols);
+ // next step
+ const nextBox=accNode('section','acc-next');
+ nextBox.append(accNode('h4',null,'الخطوة اللي بعدها'));
+ const ol=accNode('ol','acc-steps');
+ accSteps(st.key,hasLic).forEach(s=>{
+  const li=accNode('li',s.s==='now'?'is-now':s.s==='done'?'is-done':'');
+  const body=accNode('div');
+  body.append(accNode('b',null,s.t));
+  body.append(accNode('span',null,s.d));
+  li.append(body);
+  ol.append(li);
+ });
+ nextBox.append(ol);
+ main.append(nextBox);
+ // actions
+ const actions=accNode('div','acc-actions');
+ const dl=accNode('a','btn acc-wide','نزّل آخر إصدار');
+ dl.href=DOWNLOAD_URL;dl.target='_blank';dl.rel='noopener';
+ const wa=accNode('a','btn wa acc-wide','كلّمنا على واتساب');
+ wa.href=accWaLink(account,st.key,hasLic);wa.target='_blank';wa.rel='noopener';
+ const refresh=accBtn('تحديث الحالة','ghost');
+ refresh.onclick=()=>showPortal(token);
+ const out=accBtn('تسجيل خروج','ghost');
+ out.onclick=async()=>{await post('/v1/logout',{},token).catch(()=>{});localStorage.removeItem('luvoriq_token');location.reload();};
+ actions.append(dl,wa,refresh,out);
+ main.append(actions);
+ // secondary links
+ const links=accNode('div','acc-links');
+ const resend=accNode('button','acc-link','ابعت رابط التفعيل تاني');
+ resend.type='button';
+ const note=accNode('p','acc-note','');
+ resend.onclick=async()=>{
+  resend.disabled=true;note.className='acc-note';note.textContent='جاري الإرسال…';
+  try{const r=await post('/v1/resend-verification',{email:account.email});
+   note.textContent=r.email_sent?'بعتنا رابط تفعيل جديد على بريدك.':'إرسال البريد لسه مش متفعل عندنا، كلّمنا على واتساب.';
+  }catch(e){note.className='acc-note is-error';note.textContent='مش قادرين نبعت الرابط دلوقتي، جرّب تاني أو كلّمنا على واتساب.';}
+  resend.disabled=false;
+ };
+ const forgot=accNode('button','acc-link','نسيت كلمة المرور');
+ forgot.type='button';
+ forgot.onclick=()=>accBackToAuth(true);
+ links.append(resend,forgot);
+ main.append(links);
+ main.append(note);
+ // licence
+ const lic=accNode('section','acc-block');
+ lic.append(accNode('h4',null,'الترخيص'));
+ if(hasLic){
+  const rows=accNode('div','acc-rows');
+  licenses.forEach((l,i)=>{
+   const group=accNode('div','acc-lic');
+   const product=String(l.product_code||'').toLowerCase();
+   const name=(product==='luvoriq'||product==='basma')?'Luvoriq':(l.product_code||'—');
+   const add=(k,v)=>{const r=accNode('div','acc-row');r.append(accNode('span',null,k));r.append(accNode('b',null,v));group.append(r);};
+   add('المنتج',name);
+   add('الحالة',accLicStatus(l.status)||'—');
+   const day=accDay(l.expires_at);
+   if(day)add('ينتهي في',day);
+   rows.append(group);
+  });
+  lic.append(rows);
+  lic.append(accNode('p','acc-line','لما الترخيص ينتهي بيبقى مش ساري، وتجديده هو اللي بيرجّعه. بياناتك على جهازك مش بتتأثر.'));
+ }else{
+  const empty=accNode('div','acc-empty');
+  empty.append(accNode('span',null,st.key==='active'?'لسه مفيش ترخيص مربوط بالحساب. ابعتلنا على واتساب وهنبعتلك مفتاح الترخيص.':'لسه مفيش ترخيص مربوط بالحساب. الترخيص بيتفعّل على واتساب بعد ما الحساب يتأكد.'));
+  lic.append(empty);
+ }
+ side.append(lic);
+ // sync
+ const sync=accNode('section','acc-block');
+ sync.append(accNode('h4',null,'المزامنة'));
+ const sy=accSync(d.sync&&d.sync.status);
+ const srows=accNode('div','acc-rows');
+ const srow=accNode('div','acc-row acc-row-inline');
+ srow.append(accNode('span',null,'الحالة'));srow.append(accNode('b',null,sy.label));
+ srows.append(srow);sync.append(srows);
+ sync.append(accNode('p','acc-line',sy.line));
+ side.append(sync);
+ // account details
+ const info=accNode('section','acc-block');
+ info.append(accNode('h4',null,'بيانات الحساب'));
+ const irows=accNode('div','acc-rows');
+ const iadd=(k,v)=>{const r=accNode('div','acc-row');r.append(accNode('span',null,k));r.append(accNode('b',null,v||'—'));irows.append(r);};
+ iadd('البريد',account.email);
+ iadd('المسؤول',account.contact_name);
+ iadd('واتساب',account.phone);
+ iadd('المدة المطلوبة',accPlan(account));
+ info.append(irows);
+ side.append(info);
+ const stamp=accNode('p','acc-note','آخر تحديث '+new Date().toTimeString().slice(0,5));
+ wrap.append(stamp);
+ p.append(wrap);
+}
+async function showPortal(token){
+ const p=document.getElementById('portal');
+ document.getElementById('account').hidden=false;
+ document.getElementById('register').hidden=true;
+ const nl=document.getElementById('navLogin');nl.textContent='حسابي';nl.href='#account';
+ document.getElementById('navStart').hidden=true;
+ p.replaceChildren(accNode('p','acc-note','جاري تحميل حالة الحساب…'));
+ let r;
+ try{r=await fetch(API+'/v1/me',{headers:{authorization:'Bearer '+token}});}
+ catch(e){accRenderLoadError(p,token);return;}
+ if(r.status===401||r.status===403){localStorage.removeItem('luvoriq_token');accRenderExpired(p);return;}
+ if(!r.ok){accRenderLoadError(p,token);return;}
+ let d;
+ try{d=await r.json();}catch(e){accRenderLoadError(p,token);return;}
+ accRenderAccount(p,d,token);
+}
 document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('loginMsg');m.textContent='جاري الدخول…';
  try{const d=await post('/v1/login',{email:v('lemail'),password:document.getElementById('lpass').value});
  localStorage.setItem('luvoriq_token',d.token);await showPortal(d.token);location.hash='#account';}

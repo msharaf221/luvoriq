@@ -107,7 +107,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;background:#fff}
   .nav-in .brand{flex:none;gap:7px;font-size:19px;line-height:1.15;white-space:nowrap}
   .nav-in .brand img{width:34px;height:34px;border-radius:9px}
   .nav-in .brand small{font-size:10px;margin-top:3px}
-  .nav-in > .btn{min-height:44px;padding:7px 14px;white-space:nowrap;margin-inline-start:auto;font-size:15px;align-items:center}
+  .nav-in > .btn{min-height:44px;padding:7px 12px;white-space:nowrap;font-size:14px;align-items:center}
+  .nav-in > #navLogin{margin-inline-start:auto}
   .nav-toggle{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--sky);cursor:pointer}
   .nav-panel{display:none;position:absolute;inset-block-start:calc(100% + 6px);inset-inline:0 0;max-width:360px;margin-inline-start:auto;flex-direction:column;gap:8px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px -24px rgba(12,45,72,.28);max-height:calc(100vh - 84px);overflow:auto}
   .nav-panel.is-open{display:flex}
@@ -333,8 +334,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
     <div class="nav-links">
       <a href="#screens">الشاشات</a><a href="#features">المميزات</a><a href="#install">التثبيت</a><a href="#plans">الباقات</a><a href="#sync">المزامنة</a><a href="#faq">الأسئلة</a>
     </div>
-    <a class="btn ghost" id="navLogin" href="#account">تسجيل الدخول</a>
   </div>
+  <a class="btn ghost" id="navLogin" href="#login">تسجيل الدخول</a>
   <a class="btn" id="navStart" href="#register">ابدأ الآن</a>
   <button class="nav-toggle" type="button" aria-label="القائمة" aria-controls="nav-panel" aria-expanded="false">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -346,7 +347,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
   <h1>عيادتك كلها في <span class="hl">برنامج واحد</span></h1>
   <p class="lead">المواعيد، ملف المريض، مخطط الأسنان والأشعة، خطط العلاج والأقساط، الخزينة والتقفيلة الشهرية — على جهاز العيادة، ويكمل شغله حتى لو النت قطع.</p>
   <div class="hero-cta">
-    <a class="btn" href="https://github.com/msharaf221/clinic-desktop-releases/releases/latest/download/Luvoriq-Setup-1.0.14.exe">نزّل التجربة المجانية 14 يوم</a>
+    <a class="btn" href="https://github.com/msharaf221/clinic-desktop-releases/releases/latest/download/Luvoriq-Setup.exe">نزّل التجربة المجانية 14 يوم</a>
     <a class="btn" href="#register">سجّل عيادتك</a>
     <a class="btn wa" href="https://wa.me/201210032386?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20Luvoriq" target="_blank" rel="noopener">كلّمنا واتساب</a>
   </div>
@@ -500,7 +501,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
       <p class="note" id="loginMsg">لوحتك بتعرض حالة الحساب والترخيص والمزامنة.</p>
       <button class="btn" type="button" id="resendBtn" hidden>ابعت رابط التفعيل تاني</button>
       <p class="note"><a href="#" id="forgotLink" style="color:var(--sky);font-weight:600">نسيت كلمة المرور؟</a></p>
-      <div id="forgotBox" hidden><label for="femail">بريد الحساب</label><input id="femail" type="email" autocomplete="email"><button class="btn" type="button" id="forgotBtn">ابعت رابط إعادة التعيين</button><p class="note" id="forgotMsg"></p></div>
+      <div id="forgotBox" hidden><label for="femail">بريد الحساب</label><input id="femail" type="email" autocomplete="email" required><button class="btn" type="button" id="forgotBtn">ابعت رابط إعادة التعيين</button><p class="note" id="forgotMsg"></p></div>
       <div id="resetBox" hidden><h3>كلمة مرور جديدة</h3><label for="rpass">كلمة المرور الجديدة</label><input id="rpass" type="password" minlength="8" autocomplete="new-password"><label for="rpass2">تأكيد كلمة المرور</label><input id="rpass2" type="password" minlength="8" autocomplete="new-password"><button class="btn" type="button" id="resetBtn">حفظ كلمة المرور والدخول</button><p class="note" id="resetMsg"></p></div>
     </form>
   </div>
@@ -814,7 +815,7 @@ document.getElementById('login').addEventListener('submit',async e=>{e.preventDe
  catch(err){if(err.message==='email_not_verified'){m.textContent='حسابك لسه ما اتفعلش. اضغط رابط التفعيل اللي وصلك على بريدك، أو اطلب رابط جديد.';document.getElementById('resendBtn').hidden=false;}else m.textContent='البريد أو كلمة المرور غلط.';}});
 document.getElementById('resendBtn').addEventListener('click',async()=>{const m=document.getElementById('loginMsg');try{const d=await post('/v1/resend-verification',{email:v('lemail')});m.textContent=d.email_sent?'بعتنا رابط تفعيل جديد لبريدك.':'إرسال بريد التفعيل لسه مش متفعل عندنا، كلمنا واتساب.';}catch(e){m.textContent='حصلت مشكلة، حاول تاني.';}});
 document.getElementById('forgotLink').addEventListener('click',e=>{e.preventDefault();document.getElementById('femail').value=v('lemail');document.getElementById('forgotBox').hidden=false;});
-document.getElementById('forgotBtn').addEventListener('click',async()=>{const m=document.getElementById('forgotMsg');m.textContent='جاري الإرسال…';try{const d=await post('/v1/forgot-password',{email:v('femail')});m.textContent=d.message;}catch(e){m.textContent='حصلت مشكلة، حاول تاني.';}});
+document.getElementById('forgotBtn').addEventListener('click',async()=>{const m=document.getElementById('forgotMsg');const email=v('femail').trim();if(!email){m.textContent='اكتب بريد الحساب الأول.';document.getElementById('femail').focus();return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent='البريد الإلكتروني مش مكتوب صح، راجعه وحاول تاني.';document.getElementById('femail').focus();return;}m.textContent='جاري الإرسال…';try{const d=await post('/v1/forgot-password',{email});m.textContent=d.message;}catch(e){m.textContent='حصلت مشكلة، حاول تاني.';}});
 const qs=new URLSearchParams(location.search);
 if(qs.get('reset')){document.getElementById('resetBox').hidden=false;location.hash='#register';}
 if(qs.get('verify')){(async()=>{try{await post('/v1/verify-email',{token:qs.get('verify')});history.replaceState({},'',location.pathname+'#register');document.getElementById('loginMsg').textContent='تم تفعيل حسابك. سجل دخولك دلوقتي.';}catch(e){document.getElementById('loginMsg').textContent='رابط التفعيل غير صالح أو منتهي، اطلب رابط جديد.';document.getElementById('resendBtn').hidden=false;}})();}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://licensing.muhamedhussein89.workers.dev; base-uri 'self'; form-action 'self'">
+<title>شراء Luvoriq</title><meta name="description" content="اشترك في Luvoriq: 699 جنيه شهرياً أو 6000 جنيه سنوياً، وباقة تخزين 100GB لمدة سنة بما يعادل 30 دولاراً.">
+<link rel="canonical" href="https://luvoriq-dental.tech/buy/"><link rel="icon" href="/assets/logo.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>.buy{max-width:760px;margin:40px auto;padding:0 16px}.card{border:1px solid #dbeafe;border-radius:16px;padding:20px;margin:14px 0;background:#fff}.price{font-size:28px;font-weight:700}button{background:#0284c7;color:#fff;border:0;border-radius:9px;padding:12px 22px;cursor:pointer;font:inherit}label{display:block;margin:10px 0}</style>
+</head><body>
+<header class="site-header"><nav class="wrap nav-in"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40"><span>Luvoriq<small>إدارة عيادات الأسنان</small></span></a>
+<div class="nav-links"><a href="/">الرئيسية</a><a href="/plans/">الباقات</a><a href="/download/">التحميل</a><a href="/login/">تسجيل الدخول</a></div></nav></header>
+<main class="buy"><h1>شراء Luvoriq</h1>
+<p id="msg">اختر الباقة، وبعد الدفع هيوصلك مفتاح الترخيص وكود ربط العيادة على بريدك تلقائياً.</p>
+<div class="card"><h2>شهري</h2><p class="price">699 جنيه / شهر</p><label><input type="checkbox" id="st-m"> أضف تخزين 100GB لمدة سنة بما يعادل 30 دولاراً (<span class="st-price">1,500</span> جنيه تقريباً بسعر الصرف وقت الشراء)</label><button data-plan="monthly" data-st="st-m">اشترِ الشهري</button></div>
+<div class="card"><h2>سنوي</h2><p class="price">6,000 جنيه / سنة</p><label><input type="checkbox" id="st-y"> أضف تخزين 100GB لمدة سنة بما يعادل 30 دولاراً (<span class="st-price">1,500</span> جنيه تقريباً بسعر الصرف وقت الشراء)</label><button data-plan="yearly" data-st="st-y">اشترِ السنوي</button></div>
+<p>الدفع آمن عبر XPay. لازم يكون عندك حساب مفعل بالبريد قبل الشراء.</p>
+</main>
+<script>
+const API='https://licensing.muhamedhussein89.workers.dev';
+const msg=document.getElementById('msg');
+if(new URLSearchParams(location.search).get('paid'))msg.textContent='تم استلام الدفع. لو الإيميل لسه ما وصلش، استنى دقيقة وشوف البريد الوارد والسبام.';
+fetch(API+'/v1/purchase/catalog').then(r=>r.json()).then(c=>{
+ document.querySelectorAll('.st-price').forEach(e=>e.textContent=c.storage.price_egp.toLocaleString('ar-EG'));
+ if(!c.payment_configured)msg.textContent='بوابة الدفع لسه بتتجهز. كلمنا على واتساب للشراء دلوقتي.';
+}).catch(()=>{});
+document.querySelectorAll('button[data-plan]').forEach(b=>b.onclick=async()=>{
+ const token=localStorage.getItem('luvoriq_token');
+ if(!token){location.href='/login/';return;}
+ b.disabled=true;msg.textContent='بنجهز صفحة الدفع…';
+ try{
+  const r=await fetch(API+'/v1/purchase/checkout',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},
+   body:JSON.stringify({plan:b.dataset.plan,storage:document.getElementById(b.dataset.st).checked})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||'error');
+  location.href=d.checkout_url;
+ }catch(e){b.disabled=false;msg.textContent=e.message==='payment_not_configured'?'بوابة الدفع لسه بتتجهز.':'حصلت مشكلة، حاول تاني أو كلمنا واتساب.';}
+});
+</script></body></html>

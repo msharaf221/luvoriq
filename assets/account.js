@@ -18,8 +18,8 @@ function accLicStatus(status){
 }
 function accSync(status){
  const s=String(status||'').toLowerCase();
- if(['on','enabled','active','connected','ok','configured','synced','running'].includes(s))return{label:'مهيأة حسب الحساب',line:'حالة الحساب تشير إلى تهيئة مزامنة، لكن العمل المحلي على جهاز العيادة هو الأساس. تأكد من التهيئة داخل البرنامج والخطة المتفق عليها قبل الاعتماد على المزامنة.'};
- if(['off','disabled','none','not_configured','unconfigured','inactive','stopped'].includes(s))return{label:'غير مفعلة',line:'المزامنة غير مفعلة للحساب ده، والبرنامج شغال محلياً على جهاز العيادة. تفعيلها يخضع للتهيئة والخطة المتفق عليها.'};
+ if(['on','enabled','active','connected','ok','configured','synced','running'].includes(s))return{label:'مهيأة حسب الحساب',line:'المزامنة الأونلاين اختيارية ومهيأة حسب الحساب، لكن البرنامج بيشتغل أوفلاين بالكامل داخل العيادة من غيرها. تأكد من التهيئة داخل البرنامج والخطة المتفق عليها قبل الاعتماد على المزامنة.'};
+ if(['off','disabled','none','not_configured','unconfigured','inactive','stopped'].includes(s))return{label:'غير مفعلة',line:'المزامنة الأونلاين اختيارية وغير مفعلة للحساب ده، والبرنامج شغال أوفلاين بالكامل داخل العيادة. تفعيلها يخضع للتهيئة والخطة المتفق عليها.'};
  if(!s)return{label:'مش ظاهرة',line:'السيرفر مرجّعش حالة المزامنة للحساب ده، جرّب تحديث الحالة أو كلّمنا على واتساب.'};
  return{label:String(status),line:'دي الحالة اللي السيرفر بيرجعها للحساب، ولو محتاج توضيح كلّمنا على واتساب.'};
 }
@@ -51,7 +51,8 @@ function accSteps(state,lic){
  steps.push({t:'الحساب اتفعل',d:'بريدك اتأكد وحساب العيادة مفتوح.',s:'done'});
  if(lic==='active'){
   steps.push({t:'الترخيص مربوط بالحساب',d:'الترخيص ظاهر تحت في قسم الترخيص.',s:'done'});
-  steps.push({t:'نزّل البرنامج وثبته',d:'نزّل آخر إصدار على جهاز العيادة وشغّل ملف التثبيت، وبعد كده التحديثات بتوصل لوحدها.',s:'now'});
+  steps.push({t:'نزّل البرنامج وثبته',d:'نزّل آخر إصدار على جهاز العيادة وشغّل ملف التثبيت، وبعد كده التحديثات بتوصل لوحدها. البرنامج بيشتغل أوفلاين بالكامل داخل العيادة، والمزامنة الأونلاين اختيارية.',s:'now'});
+  steps.push({t:'تطبيق الموبايل (أندرويد)',d:'رابط تحميل ملف APK بيظهر في قسم تطبيق الموبايل في حسابك هنا بعد تفعيل الترخيص، وكل جهاز موبايل لازم موافقة الأدمن قبل الربط بالعيادة. نسخة iOS لاحقاً، وتحديثات التطبيق للمشتركين.',s:'next'});
  }else if(lic==='inactive'){
   steps.push({t:'الترخيص مربوط بالحساب',d:'الترخيص ظاهر تحت في قسم الترخيص، بس مش ساري دلوقتي.',s:'done'});
   steps.push({t:'جدّد الترخيص على واتساب',d:'ابعتلنا اسم العيادة على واتساب وهنجدد الترخيص، والبرنامج هيرجع يشتغل على النسخة اللي عندك.',s:'now'});
@@ -84,12 +85,64 @@ function accRenderLoadError(p,token){
  row.append(retry,out);box.append(row);
  p.append(box);
 }
+
+// Mobile app (Android now, iOS later). The APK link is never public and is
+// never hardcoded here: it is rendered only when the account is active, a
+// licence is active, AND the server returned a download URL for this
+// account (mobile_app.apk_url / downloads.android_apk_url / android_apk_url).
+// Until the server sends that field, entitled customers see an honest
+// "will appear here" note instead of a fake or public link.
+function accMobileApkUrl(d){
+ const candidates=[d&&d.mobile_app&&d.mobile_app.apk_url,d&&d.mobile&&d.mobile.apk_url,d&&d.downloads&&d.downloads.android_apk_url,d&&d.android_apk_url];
+ for(const c of candidates){
+  if(typeof c!=='string'||!c.trim())continue;
+  try{const u=new URL(c.trim());if(u.protocol==='https:')return u.href;}catch(e){/* ignore invalid */}
+ }
+ return '';
+}
+function accMobileVersion(d){
+ const v=(d&&d.mobile_app&&d.mobile_app.version)||(d&&d.mobile&&d.mobile.version)||'';
+ return typeof v==='string'?v.trim():'';
+}
+function accRenderMobile(d,st,licState){
+ const entitled=st.key==='active'&&licState==='active';
+ const apkUrl=entitled?accMobileApkUrl(d):'';
+ const version=entitled?accMobileVersion(d):'';
+ const box=accNode('section','acc-block');
+ box.append(accNode('h4',null,'تطبيق الموبايل'));
+ const rows=accNode('div','acc-rows');
+ const rrow=accNode('div','acc-row acc-row-inline');
+ rrow.append(accNode('span',null,'المتاح حالياً'));rrow.append(accNode('b',null,'أندرويد · iOS لاحقاً'));
+ rows.append(rrow);box.append(rows);
+ if(apkUrl){
+  const empty=accNode('div','acc-empty');
+  empty.append(accNode('span',null,'ترخيصك ساري، فتقدر تنزّل تطبيق أندرويد من هنا'+(version?' (إصدار '+version+')':'')+'. الرابط ده ظاهر في حسابك بس ومش رابط عام.'));
+  const dl=accNode('a','btn','نزّل تطبيق أندرويد (APK)');
+  dl.href=apkUrl;dl.target='_blank';dl.rel='noopener';dl.setAttribute('download','');
+  empty.append(dl);
+  box.append(empty);
+ }else if(entitled){
+  const empty=accNode('div','acc-empty');
+  empty.append(accNode('span',null,'ترخيصك ساري. رابط تحميل تطبيق أندرويد (APK) هيظهر هنا في حسابك أول ما يبقى متاح لحسابك، ومش منشور كرابط عام. لو محتاجه دلوقتي كلّمنا على واتساب.'));
+  box.append(empty);
+ }else{
+  const empty=accNode('div','acc-empty');
+  empty.append(accNode('span',null,'رابط تحميل تطبيق أندرويد (APK) مش رابط عام؛ بيظهر هنا داخل حسابك بس بعد الشراء وتفعيل الترخيص وربطه بالحساب.'));
+  const plans=accNode('a','btn ghost','شوف الباقات');
+  plans.href='/plans/';
+  empty.append(plans);
+  box.append(empty);
+ }
+ box.append(accNode('p','acc-line','بعد التثبيت، كل جهاز موبايل لازم موافقة الأدمن من برنامج الديسكتوب قبل ما يرتبط بالعيادة. تحديثات التطبيق للمشتركين، ونسخة iOS لاحقاً.'));
+ return box;
+}
 function accRenderAccount(p,d,token){
  const account=d&&d.account;
  if(!account){accRenderLoadError(p,token);return;}
  const licenses=Array.isArray(d.licenses)?d.licenses:[];
  const hasLic=licenses.length>0;
- const licState=!hasLic?'none':(licenses.some(l=>['active','valid'].includes(String(l.status||'').toLowerCase()))?'active':'inactive');
+ const licValid=(l,forMobile)=>{if(!['active','valid'].includes(String(l.status||'').toLowerCase()))return false;if(forMobile&&String(l.plan_type||'').toLowerCase()==='trial')return false;if(!l.expires_at)return true;const t=Date.parse(l.expires_at);return Number.isFinite(t)&&t>Date.now();};
+ const licState=!hasLic?'none':(licenses.some(licValid)?'active':'inactive');
  const st=accStatus(account.status);
  p.replaceChildren();
  const wrap=accNode('div','acc');
@@ -187,6 +240,8 @@ function accRenderAccount(p,d,token){
  srows.append(srow);sync.append(srows);
  sync.append(accNode('p','acc-line',sy.line));
  side.append(sync);
+ // mobile app (APK link gated on account + licence + server URL)
+ side.append(accRenderMobile(d,st,licenses.some(l=>licValid(l,true))?'active':'inactive'));
  // account details
  const info=accNode('section','acc-block');
  info.append(accNode('h4',null,'بيانات الحساب'));

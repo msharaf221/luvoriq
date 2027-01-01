@@ -49,9 +49,11 @@
 <main id="main">
 
 <section class="hero home-hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="aurora a1" aria-hidden="true"></div><div class="aurora a2" aria-hidden="true"></div><div class="aurora a3" aria-hidden="true"></div>
   <div class="wrap opening">
-    <p class="eyebrow">برنامج عيادة الأسنان · ويندوز وأندرويد · عربي بالكامل</p>
-    <h1>عيادتك كلها في برنامج واحد</h1>
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>برنامج عيادة الأسنان · ويندوز وأندرويد · عربي بالكامل</p>
+    <h1>عيادتك كلها<br>في <span class="hl">برنامج واحد</span></h1>
     <p class="lead">المواعيد، ملف المريض، مخطط الأسنان والأشعة، خطط العلاج والأقساط، الخزينة والتقفيلة الشهرية — بيشتغل أوفلاين بالكامل داخل العيادة على جهازها، والمزامنة الأونلاين اختيارية لو حبيت تربط أجهزة أو موبايل.</p>
     <div class="actions center">
       <a class="btn" href="https://github.com/msharaf221/clinic-desktop-releases/releases/latest/download/Luvoriq-Setup.exe" data-event="download_click">نزّل التجربة المجانية 14 يوم</a>
@@ -61,9 +63,19 @@
     <ul class="trust-row" aria-label="مزايا أساسية">
       <li>أوفلاين بالكامل داخل العيادة</li><li>المزامنة الأونلاين اختيارية</li><li>تطبيق أندرويد للمشتركين</li><li>تجربة 14 يوماً</li>
     </ul>
-    <div class="hero-shot"><img src="/assets/shot-dashboard.webp" width="1200" height="750" fetchpriority="high" decoding="async" alt="لوحة تحكم Luvoriq تعرض مواعيد اليوم والإيراد اليومي"></div>
+    <div class="hero-stage">
+      <div class="chip-float c-a" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>مواعيد اليوم<small>حالة كل ميعاد لحظة بلحظة</small></span></div>
+      <div class="chip-float c-b" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><span>تقفيلة الشهر<small>بتتجمع لوحدها من الخزينة</small></span></div>
+      <div class="chip-float c-c" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5"/></svg></span><span>مزامنة اختيارية<small>الموبايل والأجهزة بموافقتك</small></span></div>
+      <div class="hero-shot" id="heroShot"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>luvoriq-dental.tech</span></div><img src="/assets/shot-dashboard.webp" width="1200" height="750" fetchpriority="high" decoding="async" alt="لوحة تحكم Luvoriq تعرض مواعيد اليوم والإيراد اليومي"></div>
+    </div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>المواعيد والاستقبال</span><span>ملف المريض</span><span>مخطط الأسنان</span><span>الأشعة</span><span>خطط العلاج</span><span>الأقساط</span><span>الخزينة</span><span>التقفيلة الشهرية</span><span>المخزون</span><span>المعامل</span><span>الصلاحيات</span><span>سجل التدقيق</span>
+  <span>المواعيد والاستقبال</span><span>ملف المريض</span><span>مخطط الأسنان</span><span>الأشعة</span><span>خطط العلاج</span><span>الأقساط</span><span>الخزينة</span><span>التقفيلة الشهرية</span><span>المخزون</span><span>المعامل</span><span>الصلاحيات</span><span>سجل التدقيق</span>
+</div></div>
 
 <section class="section compact-top" id="screens">
   <div class="wrap">
@@ -125,14 +137,14 @@
   <div class="wrap split">
     <div class="reveal">
       <p class="eyebrow">الباقات</p>
-      <h2>اختار المدة اللي تناسب عيادتك</h2>
-      <p>6 شهور، سنة، أو مدة تحددها بحد أدنى 6 شهور. نفس البرنامج بشاشاته الأساسية، والسعر بيتأكد في عرض سعر حسب احتياج العيادة.</p>
-      <div class="actions"><a class="btn" href="/plans/">شوف الباقات</a><a class="btn ghost" href="https://wa.me/201210032386?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20Luvoriq" target="_blank" rel="noopener" data-event="whatsapp_click">اطلب عرض سعر</a></div>
+      <h2>سعر واضح من أول يوم</h2>
+      <p>600 جنيه شهرياً أو 6,000 جنيه سنوياً، وتخزين إضافي 100GB بـ125 جنيه لمدة شهر لو احتجته. نفس البرنامج كامل في الباقتين، والدفع InstaPay أو فودافون كاش أو أورانج كاش.</p>
+      <div class="actions"><a class="btn" href="/buy/">اشترك دلوقتي</a><a class="btn ghost" href="/plans/">شوف الباقات</a></div>
     </div>
     <div class="mini-plans reveal" aria-label="مدد الاشتراك">
-      <div><strong>6 شهور</strong><span>أقصر مدة متاحة</span></div>
-      <div><strong>12 شهراً</strong><span>سنة كاملة من غير تجديد في النص</span></div>
-      <div><strong>مدة تختارها</strong><span>بحد أدنى 6 شهور</span></div>
+      <div><strong>600 جنيه</strong><span>شهرياً، من غير التزام طويل</span></div>
+      <div><strong>6,000 جنيه</strong><span>سنوياً، شهرين هدية عملياً</span></div>
+      <div><strong>125 جنيه</strong><span>تخزين 100GB لمدة شهر</span></div>
     </div>
   </div>
 </section>
@@ -145,8 +157,8 @@
       <details><summary>بيانات المرضى بتتخزن فين؟</summary><p>أساساً على جهاز عيادتك. العمل المحلي هو الأساس، وأي مزامنة سحابية تخضع للتهيئة والخطة المتفق عليها. النسخ الاحتياطي المحلي مسؤولية العيادة.</p></details>
       <details><summary>لو النت قطع، الشغل بيقف؟</summary><p>لا. البرنامج بيشتغل أوفلاين بالكامل داخل العيادة: المواعيد والملفات والخزينة والمخزون تكمل على جهاز العيادة من غير إنترنت، والمزامنة الأونلاين اختيارية.</p></details>
       <details><summary>إزاي أنزّل تطبيق الموبايل؟</summary><p>التطبيق متاح حالياً لأندرويد، وiOS لاحقاً. رابط تحميل ملف APK مش رابط عام على الموقع؛ بيظهر داخل حسابك بعد الشراء وتفعيل الترخيص. وبعد التثبيت، كل جهاز موبايل لازم موافقة الأدمن قبل ما يرتبط بالعيادة، وتحديثات التطبيق للمشتركين.</p></details>
-      <details><summary>الاشتراك مدته قد إيه؟</summary><p>تختار 6 شهور أو سنة أو مدة تناسبك بحد أدنى 6 شهور.</p></details>
-      <details><summary>السعر كام؟</summary><p>السعر بيتحدد حسب احتياج عيادتك ومدة الاشتراك، وبيوصلك في عرض سعر على واتساب.</p></details>
+      <details><summary>الاشتراك مدته قد إيه؟</summary><p>شهري بـ600 جنيه أو سنوي بـ6,000 جنيه، والتجديد من حسابك على الموقع.</p></details>
+      <details><summary>السعر كام وبدفع إزاي؟</summary><p>600 جنيه شهرياً أو 6,000 جنيه سنوياً، وتخزين إضافي 100GB بـ125 جنيه لمدة شهر. الدفع InstaPay أو فودافون كاش أو أورانج كاش من صفحة الشراء، وبعد تأكيد الاستلام بيوصلك مفتاح الترخيص وكود ربط العيادة على بريدك.</p></details>
     </div>
     <div class="actions center section-action"><a class="btn ghost" href="/support/">كل الأسئلة والدعم</a></div>
   </div>

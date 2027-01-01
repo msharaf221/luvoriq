@@ -4,26 +4,66 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://licensing.muhamedhussein89.workers.dev; base-uri 'self'; form-action 'self'">
 <title>شراء Luvoriq</title><meta name="description" content="اشترك في Luvoriq: 600 جنيه شهرياً أو 6000 جنيه سنوياً، وباقة تخزين 100GB لمدة شهر بـ125 جنيه.">
 <link rel="canonical" href="https://luvoriq-dental.tech/buy/"><link rel="icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<style>.buy{max-width:760px;margin:40px auto;padding:0 16px}.card{border:1px solid #dbeafe;border-radius:16px;padding:20px;margin:14px 0;background:#fff}.price{font-size:28px;font-weight:700}button{background:#0284c7;color:#fff;border:0;border-radius:9px;padding:12px 22px;cursor:pointer;font:inherit}label{display:block;margin:10px 0}</style>
 </head><body>
-<header class="site-header"><nav class="wrap nav-in"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40"><span>Luvoriq<small>إدارة عيادات الأسنان</small></span></a>
-<div class="nav-links"><a href="/">الرئيسية</a><a href="/plans/">الباقات</a><a href="/download/">التحميل</a><a href="/login/">تسجيل الدخول</a></div></nav></header>
-<main class="buy"><h1>شراء Luvoriq</h1>
-<p id="msg">اختر الباقة، وبعد الدفع هيوصلك مفتاح الترخيص وكود ربط العيادة على بريدك تلقائياً.</p>
-<div class="card"><h2>شهري</h2><p class="price">600 جنيه / شهر</p><label><input type="checkbox" id="st-m"> أضف تخزين 100GB لمدة شهر — <span class="st-price">125</span> جنيه</label><button data-plan="monthly" data-st="st-m" disabled>بنحمّل وسائل الدفع…</button></div>
-<div class="card"><h2>سنوي</h2><p class="price">6,000 جنيه / سنة</p><label><input type="checkbox" id="st-y"> أضف تخزين 100GB لمدة شهر — <span class="st-price">125</span> جنيه</label><button data-plan="yearly" data-st="st-y" disabled>بنحمّل وسائل الدفع…</button></div>
-<div class="card"><h2>وسيلة الدفع</h2><div id="methods"><label><input type="radio" name="method" value="xpay" checked> بطاقة / بوابة دفع (XPay)</label></div>
-<p id="manual-note" style="display:none">في الدفع اليدوي: حوّل المبلغ واكتب رقم الطلب في ملحوظة التحويل، وابعت إثبات التحويل على واتساب. التفعيل بعد تأكيد الاستلام، وبيوصلك مفتاح الترخيص وكود الربط على بريدك.</p></div>
-<p>لازم يكون عندك حساب مفعل بالبريد قبل الشراء.</p>
+<header class="site-header"><nav class="wrap nav-in" aria-label="التنقل الرئيسي"><a class="brand" href="/"><img src="/assets/logo.png" alt="" width="40" height="40"><span>Luvoriq<small>إدارة عيادات الأسنان</small></span></a>
+<div class="nav-links" id="nav-panel"><a href="/">الرئيسية</a><a href="/features/">المميزات</a><a href="/plans/">الباقات</a><a href="/download/">التحميل</a><a href="/support/">الدعم</a></div>
+<a class="nav-login" id="navLogin" href="/login/">تسجيل الدخول</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="فتح قائمة التنقل"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</nav></header>
+<main class="buy-page">
+<div class="hero-grid-bg" aria-hidden="true"></div>
+<div class="aurora a1" aria-hidden="true"></div><div class="aurora a2" aria-hidden="true"></div>
+<div class="buy-wrap">
+  <div class="buy-head reveal in">
+    <p class="eyebrow">الاشتراك</p>
+    <h1>شراء <span class="hl">Luvoriq</span></h1>
+    <p>اختار الباقة ووسيلة الدفع، وبعد تأكيد الاستلام هيوصلك مفتاح الترخيص وكود ربط العيادة على بريدك.</p>
+  </div>
+  <p class="buy-msg" id="msg" role="status">بنحمّل وسائل الدفع…</p>
+  <div class="buy-grid">
+    <article class="buy-card reveal in">
+      <span class="tag">مرونة شهر بشهر</span>
+      <h2>شهري</h2>
+      <p class="buy-price">600 جنيه <small>/ شهر</small></p>
+      <ul><li>البرنامج كامل على ويندوز، أوفلاين داخل العيادة</li><li>تطبيق الموبايل للمشتركين</li><li>تجديد أو إيقاف من حسابك</li></ul>
+      <label class="storage-opt"><input type="checkbox" id="st-m"> أضف تخزين 100GB لمدة شهر — <span class="st-price">125</span> جنيه</label>
+      <button class="btn buy-btn" data-plan="monthly" data-st="st-m" disabled>بنحمّل وسائل الدفع…</button>
+    </article>
+    <article class="buy-card featured reveal in">
+      <span class="tag">الأوفر — شهرين هدية عملياً</span>
+      <h2>سنوي</h2>
+      <p class="buy-price">6,000 جنيه <small>/ سنة</small></p>
+      <ul><li>البرنامج كامل على ويندوز، أوفلاين داخل العيادة</li><li>تطبيق الموبايل للمشتركين</li><li>سنة كاملة من غير تجديد في النص</li></ul>
+      <label class="storage-opt"><input type="checkbox" id="st-y"> أضف تخزين 100GB لمدة شهر — <span class="st-price">125</span> جنيه</label>
+      <button class="btn buy-btn" data-plan="yearly" data-st="st-y" disabled>بنحمّل وسائل الدفع…</button>
+    </article>
+  </div>
+  <section class="methods-card reveal in" aria-label="وسيلة الدفع">
+    <h2>وسيلة الدفع</h2>
+    <p>حوّل من الوسيلة اللي تناسبك، واكتب رقم الطلب في ملحوظة التحويل.</p>
+    <div id="methods"><label><input type="radio" name="method" value="xpay" checked> بطاقة / بوابة دفع (XPay)</label></div>
+    <p id="manual-note" style="display:none">في الدفع اليدوي: حوّل المبلغ واكتب رقم الطلب في ملحوظة التحويل، وابعت إثبات التحويل على واتساب. التفعيل بعد تأكيد الاستلام، وبيوصلك مفتاح الترخيص وكود الربط على بريدك.</p>
+  </section>
+  <ul class="buy-trust"><li>مفتاح الترخيص على بريدك</li><li>كود ربط العيادة والموبايل</li><li>تجربة مجانية 14 يوماً قبل الشراء</li></ul>
+  <p class="buy-account-note">لازم يكون عندك حساب مفعل بالبريد قبل الشراء. <a href="/register/">إنشاء حساب</a> · <a href="/login/">تسجيل الدخول</a></p>
+</div>
 </main>
-<footer style="max-width:760px;margin:0 auto 40px;padding:0 16px;color:#64748b"><address style="font-style:normal">العنوان: مرسى مطروح، مصر</address><p><a href="/terms/">شروط الاستخدام</a> · <a href="/refund/">سياسة الاستبدال والاسترجاع</a> · <a href="/plans/">الأسعار بالجنيه المصري</a></p></footer>
+<footer class="site-footer"><div class="wrap">
+  <address style="font-style:normal;color:var(--muted)">العنوان: مرسى مطروح، مصر</address>
+  <p style="margin-top:8px"><a href="/terms/">شروط الاستخدام</a> · <a href="/refund/">سياسة الاستبدال والاسترجاع</a> · <a href="/plans/">الأسعار بالجنيه المصري</a></p>
+  <div class="copy">Luvoriq — نظام إدارة عيادات الأسنان · <span data-year>2026</span></div>
+</div></footer>
+<script src="/assets/site.js" defer></script>
 <script>
 const API='https://licensing.muhamedhussein89.workers.dev';
 const msg=document.getElementById('msg');
 if(new URLSearchParams(location.search).get('paid'))msg.textContent='لو أتممت الدفع، التفعيل بيتم بعد تأكيد بوابة الدفع وبيوصلك إيميل بمفتاح الترخيص وكود الربط. لو ما وصلش خلال دقائق، شوف السبام أو كلمنا واتساب.';
 const buyButtons=[...document.querySelectorAll('button[data-plan]')];
 fetch(API+'/v1/purchase/catalog').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(c=>{
+ if(!new URLSearchParams(location.search).get('paid'))msg.textContent='اختار الباقة ووسيلة الدفع واضغط زر الشراء، وهنبعتلك تعليمات التحويل برقم الطلب.';
  document.querySelectorAll('.st-price').forEach(e=>e.textContent=c.storage.price_egp.toLocaleString('ar-EG'));
  const box=document.getElementById('methods');
  (c.manual_methods||[]).forEach(m=>{const l=document.createElement('label');const dest=m.link?'<a href="'+m.link+'" target="_blank" rel="noopener"><b dir="ltr">'+m.destination+'</b></a>':'<b dir="ltr">'+m.destination+'</b>';l.innerHTML='<input type="radio" name="method" value="'+m.id+'"> '+m.label+' — التحويل إلى: '+dest;box.appendChild(l);});

@@ -71,7 +71,7 @@
     el.style.setProperty('--d', Math.min(sibs.indexOf(el), 6) * 70 + 'ms');
   });
   if (!reduced) {
-    document.querySelectorAll('.card').forEach(card => {
+    document.querySelectorAll('.card,.buy-card').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
         card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
@@ -104,6 +104,20 @@
       }), {threshold: .4});
       document.querySelectorAll('.plan-card h2').forEach(el => tio.observe(el));
     }
+  }
+
+  const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  const shot = document.getElementById('heroShot');
+  if (shot && !reduced && matchMedia('(hover: hover)').matches) {
+    const stage = shot.parentElement;
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      shot.style.setProperty('--ry', (x * 5) + 'deg');
+      shot.style.setProperty('--rx', (5 - y * 6) + 'deg');
+    });
+    stage.addEventListener('pointerleave', () => { shot.style.setProperty('--ry', '0deg'); shot.style.setProperty('--rx', '5deg'); });
   }
 
   const year = document.querySelector('[data-year]');

@@ -30,6 +30,7 @@
       <p class="buy-price">600 جنيه <small>/ شهر</small></p>
       <ul><li>البرنامج كامل على ويندوز، أوفلاين داخل العيادة</li><li>تطبيق الموبايل للمشتركين</li><li>تجديد أو إيقاف من حسابك</li></ul>
       <label class="storage-opt"><input type="checkbox" id="st-m"> أضف تخزين 100GB لمدة شهر — <span class="st-price">125</span> جنيه</label>
+      <p class="buy-total" data-total-for="monthly">الإجمالي عند التحويل: <b>600 جنيه</b><span>الاشتراك الشهري فقط</span></p>
       <button class="btn buy-btn" data-plan="monthly" data-st="st-m" disabled>بنحمّل وسائل الدفع…</button>
     </article>
     <article class="buy-card featured reveal in">
@@ -38,13 +39,14 @@
       <p class="buy-price">6,000 جنيه <small>/ سنة</small></p>
       <ul><li>البرنامج كامل على ويندوز، أوفلاين داخل العيادة</li><li>تطبيق الموبايل للمشتركين</li><li>سنة كاملة من غير تجديد في النص</li></ul>
       <label class="storage-opt"><input type="checkbox" id="st-y"> أضف تخزين 100GB لمدة شهر — <span class="st-price">125</span> جنيه</label>
+      <p class="buy-total" data-total-for="yearly">الإجمالي عند التحويل: <b>6,000 جنيه</b><span>الاشتراك السنوي فقط</span></p>
       <button class="btn buy-btn" data-plan="yearly" data-st="st-y" disabled>بنحمّل وسائل الدفع…</button>
     </article>
   </div>
   <section class="methods-card reveal in" aria-label="وسيلة الدفع">
     <h2>وسيلة الدفع</h2>
     <p>حوّل من الوسيلة اللي تناسبك، واكتب رقم الطلب في ملحوظة التحويل.</p>
-    <div id="methods"><label><input type="radio" name="method" value="xpay" checked> بطاقة / بوابة دفع (XPay)</label></div>
+    <div id="methods"><label class="method-btn" data-method="xpay"><input type="radio" name="method" value="xpay" checked><span class="method-badge">XPay</span><span class="method-name">بطاقة بنكية</span><span class="method-dest">بوابة دفع إلكترونية</span><span class="method-check" aria-hidden="true">✓</span></label></div>
     <p id="manual-note" style="display:none">في الدفع اليدوي: حوّل المبلغ واكتب رقم الطلب في ملحوظة التحويل، وابعت إثبات التحويل على واتساب. التفعيل بعد تأكيد الاستلام، وبيوصلك مفتاح الترخيص وكود الربط على بريدك.</p>
   </section>
   <ul class="buy-trust"><li>مفتاح الترخيص على بريدك</li><li>كود ربط العيادة والموبايل</li><li>تجربة مجانية 14 يوماً قبل الشراء</li></ul>
@@ -62,11 +64,16 @@ const API='https://licensing.muhamedhussein89.workers.dev';
 const msg=document.getElementById('msg');
 if(new URLSearchParams(location.search).get('paid'))msg.textContent='لو أتممت الدفع، التفعيل بيتم بعد تأكيد بوابة الدفع وبيوصلك إيميل بمفتاح الترخيص وكود الربط. لو ما وصلش خلال دقائق، شوف السبام أو كلمنا واتساب.';
 const buyButtons=[...document.querySelectorAll('button[data-plan]')];
+const PR={monthly:600,yearly:6000,storage:125};
+const fmt=n=>n.toLocaleString('en-US');
+function updTotals(){document.querySelectorAll('[data-total-for]').forEach(el=>{const plan=el.dataset.totalFor;const st=document.getElementById(plan==='monthly'?'st-m':'st-y').checked;const total=PR[plan]+(st?PR.storage:0);el.innerHTML='الإجمالي عند التحويل: <b>'+fmt(total)+' جنيه</b><span>'+fmt(PR[plan])+' اشتراك '+(plan==='monthly'?'شهري':'سنوي')+(st?' + '+fmt(PR.storage)+' تخزين 100GB لمدة شهر':' فقط، من غير تخزين')+'</span>';});}
+['st-m','st-y'].forEach(id=>document.getElementById(id).addEventListener('change',updTotals));updTotals();
 fetch(API+'/v1/purchase/catalog').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(c=>{
  if(!new URLSearchParams(location.search).get('paid'))msg.textContent='اختار الباقة ووسيلة الدفع واضغط زر الشراء، وهنبعتلك تعليمات التحويل برقم الطلب.';
- document.querySelectorAll('.st-price').forEach(e=>e.textContent=c.storage.price_egp.toLocaleString('ar-EG'));
+ document.querySelectorAll('.st-price').forEach(e=>e.textContent=c.storage.price_egp.toLocaleString('en-US'));PR.storage=c.storage.price_egp;(c.plans||[]).forEach(pl=>{if(PR[pl.id]!=null)PR[pl.id]=pl.price_egp;});updTotals();
  const box=document.getElementById('methods');
- (c.manual_methods||[]).forEach(m=>{const l=document.createElement('label');const dest=m.link?'<a href="'+m.link+'" target="_blank" rel="noopener"><b dir="ltr">'+m.destination+'</b></a>':'<b dir="ltr">'+m.destination+'</b>';l.innerHTML='<input type="radio" name="method" value="'+m.id+'"> '+m.label+' — التحويل إلى: '+dest;box.appendChild(l);});
+ const badges={instapay:'InstaPay',vodafone_cash:'Vodafone',orange_cash:'Orange'};
+ (c.manual_methods||[]).forEach(m=>{const l=document.createElement('label');l.className='method-btn';l.dataset.method=m.id;const dest=m.link?'<a href="'+m.link+'" target="_blank" rel="noopener" dir="ltr">'+m.destination+'</a>':'<span dir="ltr">'+m.destination+'</span>';l.innerHTML='<input type="radio" name="method" value="'+m.id+'"><span class="method-badge">'+(badges[m.id]||m.label)+'</span><span class="method-name">'+m.label+'</span><span class="method-dest">'+dest+'</span><span class="method-check" aria-hidden="true">✓</span>';box.appendChild(l);});
  if(!c.payment_configured&&(c.manual_methods||[]).length){box.querySelector('input[value=xpay]').closest('label').style.display='none';box.querySelector('input[name=method]:not([value=xpay])').checked=true;document.getElementById('manual-note').style.display='block';}
  else if(!c.payment_configured)msg.textContent='بوابة الدفع لسه بتتجهز. كلمنا على واتساب للشراء دلوقتي.';
  box.addEventListener('change',()=>{document.getElementById('manual-note').style.display=box.querySelector('input[name=method]:checked').value==='xpay'?'none':'block';});

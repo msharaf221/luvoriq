@@ -1,6 +1,6 @@
 const API='https://licensing.muhamedhussein89.workers.dev';
 async function post(path,body,token){const r=await fetch(API+path,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body||{})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'error');return d;}
-const DOWNLOAD_URL='https://github.com/msharaf221/clinic-desktop-releases/releases/latest/download/Luvoriq-Setup.exe';
+const DOWNLOAD_URL='https://licensing.muhamedhussein89.workers.dev/download/Luvoriq-Setup.exe';
 const SUPPORT_WA='201210032386';
 const accNode=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const accBtn=(text,cls)=>{const b=accNode('button','btn '+(cls||''),text);b.type='button';return b;};

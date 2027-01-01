@@ -701,3 +701,26 @@ h1 .hl{-webkit-text-fill-color:transparent}
 .buy-total{margin-top:14px;background:#f2faff;border:1px solid #d7eefb;border-radius:14px;padding:12px 16px;font-weight:600;color:var(--ink)}
 .buy-total b{color:var(--sky);font-size:19px}
 .buy-total span{display:block;color:var(--muted);font-weight:500;font-size:14px}
+
+/* storage tier picker + payment-proof upload */
+.storage-tiers{margin-top:auto;padding-top:8px}
+.storage-tiers legend{font-weight:700;margin-bottom:9px;color:var(--ink)}
+.storage-tiers .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.storage-tiers label{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:11px 6px;text-align:center;cursor:pointer;font-weight:700;transition:border-color .25s ease,background .25s ease,transform .25s ease;background:#fff}
+.storage-tiers label:hover{border-color:var(--sky2);transform:translateY(-2px)}
+.storage-tiers label:has(input:checked){border-color:var(--sky);background:#eef8fd;box-shadow:0 14px 28px -22px rgba(2,132,199,.65)}
+.storage-tiers label:has(input:focus-visible){outline:3px solid #7dd3fc;outline-offset:2px}
+.storage-tiers input{position:absolute;opacity:0;pointer-events:none}
+.storage-tiers small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:2px}
+.storage-tiers .tier-gb{font-size:16px;color:var(--ink)}
+.proof-card{margin-top:20px;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:28px 30px}
+.proof-card h2{font-size:22px;margin-bottom:6px}
+.proof-card>p{color:var(--muted);margin-bottom:16px}
+.proof-row{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.proof-row input[type=text]{flex:1 1 220px;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font:inherit;font-weight:600;direction:ltr;text-align:left}
+.proof-drop{flex:2 1 260px;border:2px dashed #bfe6fa;border-radius:16px;padding:16px;text-align:center;font-weight:600;color:var(--sky);cursor:pointer;background:#f7fcff;transition:border-color .25s ease,background .25s ease}
+.proof-drop:hover{border-color:var(--sky2);background:#eef8fd}
+.proof-drop input{display:none}
+.proof-drop small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
+.proof-msg{margin-top:14px;font-weight:600}
+@media(max-width:560px){.storage-tiers .tiers{grid-template-columns:repeat(2,1fr)}.proof-card{padding:24px 20px}}

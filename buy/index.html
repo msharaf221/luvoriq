@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://licensing.muhamedhussein89.workers.dev; base-uri 'self'; form-action 'self'">
-<title>شراء Luvoriq</title><meta name="description" content="اشترك في Luvoriq: 600 جنيه شهرياً أو 6000 جنيه سنوياً، وباقة تخزين 100GB لمدة سنة بما يعادل 30 دولاراً.">
+<title>شراء Luvoriq</title><meta name="description" content="اشترك في Luvoriq: 600 جنيه شهرياً أو 6000 جنيه سنوياً، وباقة تخزين 100GB لمدة شهر بـ125 جنيه.">
 <link rel="canonical" href="https://luvoriq-dental.tech/buy/"><link rel="icon" href="/assets/logo.png">
 <link rel="stylesheet" href="/assets/site.css">
 <style>.buy{max-width:760px;margin:40px auto;padding:0 16px}.card{border:1px solid #dbeafe;border-radius:16px;padding:20px;margin:14px 0;background:#fff}.price{font-size:28px;font-weight:700}button{background:#0284c7;color:#fff;border:0;border-radius:9px;padding:12px 22px;cursor:pointer;font:inherit}label{display:block;margin:10px 0}</style>
@@ -11,29 +11,42 @@
 <div class="nav-links"><a href="/">الرئيسية</a><a href="/plans/">الباقات</a><a href="/download/">التحميل</a><a href="/login/">تسجيل الدخول</a></div></nav></header>
 <main class="buy"><h1>شراء Luvoriq</h1>
 <p id="msg">اختر الباقة، وبعد الدفع هيوصلك مفتاح الترخيص وكود ربط العيادة على بريدك تلقائياً.</p>
-<div class="card"><h2>شهري</h2><p class="price">600 جنيه / شهر</p><label><input type="checkbox" id="st-m"> أضف تخزين 100GB لمدة سنة بما يعادل 30 دولاراً (<span class="st-price">1,500</span> جنيه تقريباً بسعر الصرف وقت الشراء)</label><button data-plan="monthly" data-st="st-m">اشترِ الشهري</button></div>
-<div class="card"><h2>سنوي</h2><p class="price">6,000 جنيه / سنة</p><label><input type="checkbox" id="st-y"> أضف تخزين 100GB لمدة سنة بما يعادل 30 دولاراً (<span class="st-price">1,500</span> جنيه تقريباً بسعر الصرف وقت الشراء)</label><button data-plan="yearly" data-st="st-y">اشترِ السنوي</button></div>
-<p>الدفع آمن عبر XPay. لازم يكون عندك حساب مفعل بالبريد قبل الشراء.</p>
+<div class="card"><h2>شهري</h2><p class="price">600 جنيه / شهر</p><label><input type="checkbox" id="st-m"> أضف تخزين 100GB لمدة شهر — <span class="st-price">125</span> جنيه</label><button data-plan="monthly" data-st="st-m" disabled>بنحمّل وسائل الدفع…</button></div>
+<div class="card"><h2>سنوي</h2><p class="price">6,000 جنيه / سنة</p><label><input type="checkbox" id="st-y"> أضف تخزين 100GB لمدة شهر — <span class="st-price">125</span> جنيه</label><button data-plan="yearly" data-st="st-y" disabled>بنحمّل وسائل الدفع…</button></div>
+<div class="card"><h2>وسيلة الدفع</h2><div id="methods"><label><input type="radio" name="method" value="xpay" checked> بطاقة / بوابة دفع (XPay)</label></div>
+<p id="manual-note" style="display:none">في الدفع اليدوي: حوّل المبلغ واكتب رقم الطلب في ملحوظة التحويل، وابعت إثبات التحويل على واتساب. التفعيل بعد تأكيد الاستلام، وبيوصلك مفتاح الترخيص وكود الربط على بريدك.</p></div>
+<p>لازم يكون عندك حساب مفعل بالبريد قبل الشراء.</p>
 </main>
 <footer style="max-width:760px;margin:0 auto 40px;padding:0 16px;color:#64748b"><address style="font-style:normal">العنوان: مرسى مطروح، مصر</address><p><a href="/terms/">شروط الاستخدام</a> · <a href="/refund/">سياسة الاستبدال والاسترجاع</a> · <a href="/plans/">الأسعار بالجنيه المصري</a></p></footer>
 <script>
 const API='https://licensing.muhamedhussein89.workers.dev';
 const msg=document.getElementById('msg');
-if(new URLSearchParams(location.search).get('paid'))msg.textContent='تم استلام الدفع. لو الإيميل لسه ما وصلش، استنى دقيقة وشوف البريد الوارد والسبام.';
-fetch(API+'/v1/purchase/catalog').then(r=>r.json()).then(c=>{
+if(new URLSearchParams(location.search).get('paid'))msg.textContent='لو أتممت الدفع، التفعيل بيتم بعد تأكيد بوابة الدفع وبيوصلك إيميل بمفتاح الترخيص وكود الربط. لو ما وصلش خلال دقائق، شوف السبام أو كلمنا واتساب.';
+const buyButtons=[...document.querySelectorAll('button[data-plan]')];
+fetch(API+'/v1/purchase/catalog').then(r=>{if(!r.ok)throw new Error('catalog');return r.json();}).then(c=>{
  document.querySelectorAll('.st-price').forEach(e=>e.textContent=c.storage.price_egp.toLocaleString('ar-EG'));
- if(!c.payment_configured)msg.textContent='بوابة الدفع لسه بتتجهز. كلمنا على واتساب للشراء دلوقتي.';
-}).catch(()=>{});
+ const box=document.getElementById('methods');
+ (c.manual_methods||[]).forEach(m=>{const l=document.createElement('label');const dest=m.link?'<a href="'+m.link+'" target="_blank" rel="noopener"><b dir="ltr">'+m.destination+'</b></a>':'<b dir="ltr">'+m.destination+'</b>';l.innerHTML='<input type="radio" name="method" value="'+m.id+'"> '+m.label+' — التحويل إلى: '+dest;box.appendChild(l);});
+ if(!c.payment_configured&&(c.manual_methods||[]).length){box.querySelector('input[value=xpay]').closest('label').style.display='none';box.querySelector('input[name=method]:not([value=xpay])').checked=true;document.getElementById('manual-note').style.display='block';}
+ else if(!c.payment_configured)msg.textContent='بوابة الدفع لسه بتتجهز. كلمنا على واتساب للشراء دلوقتي.';
+ box.addEventListener('change',()=>{document.getElementById('manual-note').style.display=box.querySelector('input[name=method]:checked').value==='xpay'?'none':'block';});
+ if(c.payment_configured||(c.manual_methods||[]).length)buyButtons.forEach(b=>{b.disabled=false;b.textContent=b.dataset.plan==='monthly'?'اشترِ الشهري':'اشترِ السنوي';});
+}).catch(()=>{msg.textContent='مش قادرين نحمّل وسائل الدفع دلوقتي. حدّث الصفحة وحاول تاني، أو كلمنا واتساب.';});
 document.querySelectorAll('button[data-plan]').forEach(b=>b.onclick=async()=>{
  const token=localStorage.getItem('luvoriq_token');
  if(!token){location.href='/login/';return;}
  b.disabled=true;msg.textContent='بنجهز صفحة الدفع…';
  try{
   const r=await fetch(API+'/v1/purchase/checkout',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},
-   body:JSON.stringify({plan:b.dataset.plan,storage:document.getElementById(b.dataset.st).checked})});
+   body:JSON.stringify({plan:b.dataset.plan,storage:document.getElementById(b.dataset.st).checked,method:(document.querySelector('input[name=method]:checked')||{}).value||'xpay'})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(d.error||'error');
+  if(d.manual){msg.textContent=d.instructions;b.textContent='تم إنشاء الطلب';return;}
   location.href=d.checkout_url;
- }catch(e){b.disabled=false;msg.textContent=e.message==='payment_not_configured'?'بوابة الدفع لسه بتتجهز.':'حصلت مشكلة، حاول تاني أو كلمنا واتساب.';}
+ }catch(e){b.disabled=false;
+  if(e.message==='unauthorized'){localStorage.removeItem('luvoriq_token');msg.textContent='جلستك انتهت، سجّل دخولك تاني عشان تكمل الشراء.';setTimeout(()=>location.href='/login/',1200);}
+  else if(e.message==='email_not_verified')msg.textContent='لازم تفعّل بريدك الأول من رابط التفعيل اللي وصلك، وبعدين ارجع اشتري.';
+  else if(e.message==='rate_limited')msg.textContent='محاولات كتير في وقت قصير، استنى دقيقة وحاول تاني.';
+  else msg.textContent=e.message==='payment_not_configured'||e.message==='manual_payment_not_configured'?'وسيلة الدفع دي لسه بتتجهز، اختر وسيلة تانية.':'حصلت مشكلة، حاول تاني أو كلمنا واتساب.';}
 });
 </script></body></html>

@@ -63,6 +63,49 @@
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
 
+
+  // Magic UI-style motion: stagger, spotlight, number ticker, progress.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.reveal').forEach(el => {
+    const sibs = [...el.parentElement.children].filter(c => c.classList?.contains('reveal'));
+    el.style.setProperty('--d', Math.min(sibs.indexOf(el), 6) * 70 + 'ms');
+  });
+  if (!reduced) {
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+    const bar = document.createElement('div');
+    bar.id = 'scroll-progress';
+    document.body.appendChild(bar);
+    addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    }, {passive: true});
+    const tick = el => {
+      const m = el.textContent.match(/([\d,]+)/);
+      if (!m) return;
+      const target = Number(m[1].replace(/,/g, ''));
+      const t0 = performance.now();
+      const step = now => {
+        const k = Math.min((now - t0) / 900, 1);
+        const v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+        el.textContent = el.textContent.replace(/[\d,]+/, v.toLocaleString('en-US'));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if ('IntersectionObserver' in window) {
+      const tio = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { tick(e.target); tio.unobserve(e.target); }
+      }), {threshold: .4});
+      document.querySelectorAll('.plan-card h2').forEach(el => tio.observe(el));
+    }
+  }
+
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 

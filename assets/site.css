@@ -545,3 +545,25 @@ h1,h2,h3{text-wrap:balance}
 
 /* 14. app screenshots keep their 1200x750 ratio; the width/height attributes are for layout, not for stretching */
 .hero-shot img,.feature-row img,.gallery img{height:auto}
+
+/* Magic UI-style motion (native CSS/JS, no library): BlurFade stagger,
+   shine sweep, card spotlight, number ticker, scroll progress.
+   One motion contract: 220ms easeOutCubic interactions, .7s entrances. */
+.reveal{filter:blur(6px);transform:translateY(26px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1),filter .7s ease;transition-delay:var(--d,0ms)}
+.reveal.in{filter:none;transform:none}
+.btn{position:relative;overflow:hidden;transition:transform .22s cubic-bezier(.22,.8,.3,1),background .22s ease,box-shadow .22s ease}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(120%);transition:transform .6s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(-120%)}
+.btn:active{transform:scale(.98)}
+.card{position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.14),transparent 65%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.card:hover::before{opacity:1}
+h1 .hl{background:linear-gradient(90deg,var(--sky),var(--sky2),var(--sky));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hl-shine 5s ease-in-out infinite}
+@keyframes hl-shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.plan-card.featured{overflow:hidden}
+.plan-card.featured::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(130%);animation:plan-shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes plan-shine{0%,55%{transform:translateX(130%)}85%,100%{transform:translateX(-130%)}}
+#scroll-progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--sky),var(--sky2));z-index:80;transition:width .1s linear}
+.hero-shot{animation:hero-float 7s ease-in-out infinite}
+@keyframes hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.reveal{filter:none}.btn::after,.plan-card.featured::after{display:none}h1 .hl,.hero-shot{animation:none}}

@@ -51,7 +51,7 @@
     if (!history.length) {
       addMsg("assistant", "أهلاً بيك في Luvoriq. اسألني عن الأسعار، التجربة المجانية 14 يوماً، التخزين، أو طريقة الدفع.");
     }
-    input.focus();
+    if (window.innerWidth > 640) input.focus();
   }
   function closePanel() {
     panel.hidden = true;
@@ -85,7 +85,7 @@
         typing.remove();
         addMsg("assistant", "الاتصال قطع، جرّب تاني أو شوف صفحة الدعم /support/.");
       })
-      .finally(function () { busy = false; input.focus(); });
+      .finally(function () { busy = false; if (window.innerWidth > 640) input.focus(); });
   }
 
   form.addEventListener("submit", function (e) {

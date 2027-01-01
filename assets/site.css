@@ -809,3 +809,28 @@ html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;max-width
 .agent-panel{width:min(380px,calc(100vw - 24px))}
 .agent-input{font-size:16px}
 img,svg,video{max-width:100%}
+
+/* Assistant phone sheet (2027-01-01): screenshot showed panel taller than
+   viewport, header clipped, FAB overlapping panel, dead space under form.
+   On phones it is now a bottom sheet sized by dvh with internal scroll. */
+.agent-root.open .agent-fab{display:none}
+.agent-panel{display:flex;flex-direction:column;max-height:calc(100dvh - 96px)}
+.agent-panel[hidden]{display:none}
+.agent-head,.agent-quick,.agent-form{flex:none}
+.agent-msgs{flex:1;min-height:0;max-height:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){
+ .agent-root{inset-inline:0;bottom:0}
+ .agent-fab{position:fixed;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+ .agent-panel{position:fixed;inset-inline:0;bottom:0;width:100%;height:min(88dvh,720px);max-height:88dvh;border:0;border-radius:24px 24px 0 0;box-shadow:0 -24px 60px -24px rgba(8,47,73,.5)}
+ .agent-head{padding:14px 16px 12px}
+ .agent-head small{display:block;line-height:1.5}
+ .agent-close{width:40px;height:40px;font-size:16px}
+ .agent-msgs{padding:14px 12px}
+ .agent-msg{max-width:94%;font-size:15px;padding:11px 13px}
+ .agent-quick{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px 4px;scrollbar-width:none}
+ .agent-quick::-webkit-scrollbar{display:none}
+ .agent-chip{flex:none;min-height:40px;padding:8px 14px}
+ .agent-form{padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+ .agent-input{min-height:48px;padding:12px 16px}
+ .agent-send{min-height:48px;padding:12px 22px}
+}

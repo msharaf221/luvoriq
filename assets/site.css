@@ -793,3 +793,19 @@ h1 .hl{-webkit-text-fill-color:transparent}
 #methods .copy-btn.copied{background:#dcfce7;border-color:#22c55e;color:#166534}
 @media(max-width:560px){#methods{grid-template-columns:1fr}#methods .method-logo{height:42px}#methods .method-logo svg{height:42px}#methods .copy-btn{padding:9px 8px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#methods .copy-btn:hover{transform:none}}
+
+/* Mobile horizontal-overflow guard (2027-01-01): in RTL, any left-side
+   overflow creates a scrollable area that shifts the whole page right and
+   clips it (seen on /buy/ after tapping a link). overflow-x:clip removes
+   that scrollable area entirely; hidden is the fallback for old browsers. */
+html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;max-width:100%}
+.buy-page,.page-hero,.hero{overflow:hidden;overflow:clip}
+.buy-wrap{width:min(1020px,calc(100% - 32px))}
+.buy-grid>* ,#methods>*,.storage-tiers .tiers>*,.proof-row>*{min-width:0}
+.proof-row input[type=text]{min-width:0;max-width:100%}
+.proof-drop{overflow-wrap:anywhere}
+#methods .method-dest{overflow-wrap:anywhere;word-break:break-word}
+#methods .method-logo,#methods .method-logo svg{max-width:100%}
+.agent-panel{width:min(380px,calc(100vw - 24px))}
+.agent-input{font-size:16px}
+img,svg,video{max-width:100%}

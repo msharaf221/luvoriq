@@ -752,3 +752,33 @@ h1 .hl{-webkit-text-fill-color:transparent}
 
 .storage-note{margin:10px 0 0;background:#eef8fd;border:1px dashed #7dd3fc;border-radius:12px;padding:9px 12px;font-size:14px;color:var(--ink)}
 .storage-note strong{color:var(--sky)}
+
+/* مساعد Luvoriq — Gemini agent widget */
+.agent-root{position:fixed;inset-inline-end:18px;bottom:18px;z-index:90;font-family:inherit}
+.agent-fab{display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--sky),#0369a1);color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 18px 38px -14px rgba(2,132,199,.75);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s}
+.agent-fab:hover{transform:translateY(-3px) scale(1.02)}
+.agent-fab:active{transform:scale(.98)}
+.agent-fab-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:agentPulse 1.8s infinite}
+@keyframes agentPulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.agent-panel{position:absolute;inset-inline-end:0;bottom:64px;width:min(380px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 34px 70px -24px rgba(8,47,73,.45);overflow:hidden;animation:agentIn .28s cubic-bezier(.22,1,.36,1)}
+@keyframes agentIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.agent-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:linear-gradient(135deg,#082f49,#0369a1);color:#fff;padding:16px 18px}
+.agent-head strong{display:block;font-size:17px}
+.agent-head small{color:#bae6fd;font-size:12.5px}
+.agent-close{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px;flex:none}
+.agent-msgs{max-height:340px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f6fbfe}
+.agent-msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.75;font-size:14.5px;animation:agentIn .25s ease both;white-space:pre-wrap}
+.agent-msg.assistant{align-self:flex-start;background:#fff;border:1px solid var(--line);border-start-start-radius:5px;color:var(--ink)}
+.agent-msg.user{align-self:flex-end;background:var(--sky);color:#fff;border-start-end-radius:5px}
+.agent-msg.typing{color:var(--muted)}
+.agent-msg a{color:var(--sky);font-weight:700}
+.agent-msg.user a{color:#fff}
+.agent-quick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px 2px;background:#f6fbfe}
+.agent-chip{border:1.5px solid #bae6fd;background:#fff;color:var(--sky);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .2s,background .2s}
+.agent-chip:hover{background:#eef8fd;transform:translateY(-2px)}
+.agent-form{display:flex;gap:8px;padding:12px 14px 16px;background:#f6fbfe}
+.agent-input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;font-size:14.5px;min-width:0}
+.agent-input:focus{outline:3px solid #bae6fd;border-color:var(--sky)}
+.agent-send{background:linear-gradient(135deg,var(--sky),#0369a1);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s}
+.agent-send:active{transform:scale(.96)}
+@media(max-width:560px){.agent-root{inset-inline-end:12px;bottom:12px}.agent-panel{bottom:60px}}
